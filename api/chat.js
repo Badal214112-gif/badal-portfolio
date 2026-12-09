@@ -34,7 +34,8 @@ ${JSON.stringify(KB)}`;
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-  if (!process.env.GROQ_API_KEY) return res.status(500).json({ error: "Missing GROQ_API_KEY" });
+  const KEY = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  if (!KEY) return res.status(500).json({ error: "Missing GROQ_API_KEY" });
 
   let messages = (req.body && req.body.messages) || [];
   if (!Array.isArray(messages)) messages = [];
@@ -50,7 +51,7 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.2,
@@ -58,11 +59,16 @@ module.exports = async (req, res) => {
         messages: [{ role: "system", content: SYSTEM }, ...messages],
       }),
     });
-    if (!r.ok) return res.status(502).json({ error: "Groq error " + r.status });
+    if (!r.ok) {
+      const detail = (await r.text()).slice(0, 300);
+      console.error("Groq error", r.status, detail);
+      return res.status(502).json({ error: "Groq error " + r.status, detail });
+    }
     const j = await r.json();
     const reply = j.choices?.[0]?.message?.content?.trim() || "";
     return res.status(200).json({ reply });
   } catch (e) {
-    return res.status(502).json({ error: "Upstream failed" });
+    console.error("Request to Groq failed:", e && e.message);
+    return res.status(502).json({ error: "Upstream failed", detail: String(e && e.message) });
   }
 };
