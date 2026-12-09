@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badal – Analyst &amp; AI Builder</title>
+<meta name="claude:search" content="A personal portfolio homepage for a business and data analyst who also builds AI tools. Visitors pick one of two doors, analytics or an AI lab, to see projects, then read experience, certificates and contact details. Deep green and lime colours with animated headline, counters and expanding panels, like a modern developer portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: confident, honest, recruiter-first
+   IDEA: a building with two doors — analytics (ready) and AI lab (learning)
+   PICTURE: portrait + two expanding door panels
+   COLOUR and TYPE: transit green #00463c, lime-white #e6f5c8, ink #10231f, coral #ff6f59; Inter Tight + Inter
+   LAYOUT: green hero, split doors, ruled stat row, timeline, certificates, contact */
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--ink:#10231f;--coral:#ff6f59;--bg:light-dark(#ffffff,#0c1a17);--tx:light-dark(#10231f,#e8efe9);--mut:light-dark(#4a5f59,#a9bbb5);--line:light-dark(#dfe7e3,#22342f);--card:light-dark(#f4f8f2,#13241f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px)}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body class="no-js">
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;transition:box-shadow .3s}
+.top.sh{box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.logo{font:800 22px 'Inter Tight',sans-serif;text-decoration:none}
+.logo b{color:var(--coral)}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{color:var(--lime);text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}
+.nav a:hover{background:rgba(255,255,255,.08)}
+</style>
+<header class="top" id="top"><div class="wrap">
+<a class="logo" href="#top">Badal<b>.</b></a>
+<nav class="nav" aria-label="Main">
+<a href="#doors">Work</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
+</nav>
+</div></header>
+
+<style>
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(230,245,200,.12);color:var(--lime);padding:8px 16px;border-radius:999px;font-size:14px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 0 rgba(126,224,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(126,224,138,0)}100%{box-shadow:0 0 0 0 rgba(126,224,138,0)}}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.roles span{font-size:13px;color:#d6e6dd;padding:5px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(230,245,200,.3)}
+.hero h1{font-size:clamp(38px,6vw,68px);margin-top:22px;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.rot{display:inline-block;color:var(--coral)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#d6e6dd;max-width:600px;margin:20px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.b1{background:var(--lime);color:var(--g)}.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(230,245,200,.5)}
+.ph{position:relative;justify-self:center;width:min(100%,460px)}
+.ph img{display:block;width:100%;height:auto;border-radius:28px;position:relative;z-index:1}
+.ph::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:28px;background:var(--coral);opacity:.9}
+.tag{position:absolute;z-index:2;left:-14px;bottom:26px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.tag b{display:block;font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.ph{width:min(92%,420px);order:-1}}
+</style>
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+<div>
+<span class="pill"><i></i>Open to Analytics &amp; Tech roles · New Delhi</span>
+<h1 id="h1" class="split">I turn messy business data into <em>decisions.</em></h1>
+<p class="lead">Hi, I'm Badal — DTU graduate with three analyst internships. I work in <span class="rot" id="rot">SQL</span> by day, and build AI tools in my lab on the side.</p>
+<div class="cta">
+<a class="btn b1" href="#doors">Explore my work ↓</a>
+<a class="btn b2" href="Badal-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+</div>
+</div>
+<div class="ph">
+<img src="badal.jpg" alt="Portrait of Badal in a suit and glasses" width="900" height="699">
+<div class="tag"><b>B.Tech, DTU '26</b>Chemical Eng. · Minor in CS</div>
+</div>
+</div>
+</section>
+
+<style>
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{padding:28px 20px;border-inline-start:1px solid var(--line)}
+.st:first-child{border:0;padding-inline-start:0}
+.st b{display:block;font:800 clamp(38px,4.6vw,58px)/1.05 'Inter Tight',sans-serif;color:var(--g);white-space:nowrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st b .u{font-size:.5em;font-weight:700;opacity:.75;margin-inline:2px;letter-spacing:0}
+:root[data-theme=dark] .st b{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st b{color:var(--lime)}}
+.st>span{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.st{border:0;padding-inline:0}}
+</style>
+<section class="stats" aria-label="Highlights"><div class="wrap">
+<div class="st rv"><b><span class="u">₹</span><span class="cnt" data-to="76.9" data-dec="1">0</span><span class="u">Cr</span></b><span>sales data analysed</span></div>
+<div class="st rv"><b><span class="cnt" data-to="20">0</span><span class="u">K</span></b><span>UPI transactions audited</span></div>
+<div class="st rv"><b><span class="cnt" data-to="3">0</span></b><span>analyst internships</span></div>
+<div class="st rv"><b><span class="u">~</span><span class="cnt" data-to="30">0</span><span class="u">%</span></b><span>reporting time cut</span></div>
+</div></section>
+
+<style>
+.dhead{text-align:center;max-width:680px;margin:0 auto clamp(28px,4vw,48px)}
+.dhead h2{font-size:clamp(32px,4vw,48px)}
+.dhead p{color:var(--mut);margin:12px 0 0;font-size:17px}
+.doors{display:flex;gap:16px;min-height:560px}
+.door{flex:1;border-radius:24px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:16px;transition:flex .6s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.doors:hover .door{flex:.8}.doors .door:hover,.doors .door:focus-within{flex:1.25}
+.d1{background:var(--lime);color:var(--g)}
+.d2{background:var(--ink);color:#fff}
+.door .k{font-size:14px;font-weight:600}
+.d2 .k{color:var(--coral)}
+.door h3{font-size:clamp(28px,3vw,38px)}
+.door p.s{margin:0;font-size:16px;opacity:.85;max-width:460px}
+.pl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pl a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:500;transition:transform .2s,background .2s}
+.d1 .pl a{background:rgba(255,255,255,.65)}.d1 .pl a:hover{background:#fff;transform:translateX(6px)}
+.d2 .pl a{background:#1a332d}.d2 .pl a:hover{background:#21423a;transform:translateX(6px)}
+.pl small{font-size:13px;font-weight:600;white-space:nowrap}
+.d1 .pl small{color:#2f6a55}.d2 .pl small.ok{color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px}
+.d1 .chips span{background:var(--g);color:var(--lime)}
+.d2 .chips span{background:rgba(255,111,89,.15);color:#ffb3a6}
+.glow{position:absolute;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,111,89,.22),transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.d2:hover .glow{opacity:1}
+@media(max-width:820px){.doors{flex-direction:column;min-height:0}.doors:hover .door,.doors .door:hover{flex:1}}
+</style>
+<section class="band" id="doors"><div class="wrap">
+<div class="dhead rv">
+<h2>Two sides of how I work with data.</h2>
+<p>Pick the one you're hiring for.</p>
+</div>
+<div class="doors">
+<article class="door d1 rv" aria-labelledby="d1h">
+<span class="k">Door 1 · Ready to hire</span>
+<h3 id="d1h">Analytics</h3>
+<p class="s">KPI dashboards, SQL pipelines, ETL and hypothesis testing — across three internships and four projects.</p>
+<ul class="pl" id="ana"></ul>
+<div class="chips"><span>SQL</span><span>Python</span><span>Power BI</span><span>BigQuery</span><span>Looker Studio</span><span>Excel</span></div>
+</article>
+<article class="door d2 rv" aria-labelledby="d2h">
+<div class="glow" aria-hidden="true"></div>
+<span class="k">Door 2 · Learning in public</span>
+<h3 id="d2h">AI Builder Lab</h3>
+<p class="s">What I'm building with LLMs, RAG and agents — with an honest status on each.</p>
+<ul class="pl" id="ai"></ul>
+<div class="chips"><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>Groq</span><span>Streamlit</span><span>Agentic AI · learning</span></div>
+</article>
+</div>
+</div></section>
+
+<style>
+#experience{background:var(--card)}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:clamp(24px,3vw,40px)}
+.tl{position:relative;display:flex;flex-direction:column;gap:20px;padding-inline-start:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .bar{position:absolute;left:6px;top:8px;width:2px;height:0;background:var(--g)}
+.job{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.job::before{content:"";position:absolute;left:-28px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--card)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.jh h3{font-size:21px}.jh time{font-size:14px;color:var(--mut);white-space:nowrap}
+.job .co{font-weight:600;color:var(--mut);font-size:15px;margin:2px 0 10px}
+.job ul{margin:0;padding-inline-start:18px;color:var(--mut)}
+.job li+li{margin-top:6px}
+</style>
+<section class="band sec" id="experience"><div class="wrap">
+<h2 class="rv">Experience</h2>
+<div class="tl" id="tl"><div class="bar" id="bar"></div></div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.cert{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:transform .25s,border-color .25s}
+.cert:hover{transform:translateY(-4px);border-color:var(--g)}
+.cert .is{font-size:14px;color:var(--mut)}
+.cert h3{font-size:18px;line-height:1.3}
+.cert .st2{margin-top:auto;font-size:13px;font-weight:600;padding-top:8px}
+.st2.done{color:#1f7a4f}.st2.prog{color:#c2410c}
+</style>
+<section class="band sec" id="certs"><div class="wrap">
+<h2 class="rv">Certificates</h2>
+<div class="cg" id="cg"></div>
+</div></section>
+
+<style>
+.ct{background:var(--g);color:#fff}
+.ct .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.ct h2{font-size:clamp(34px,4.6vw,56px);max-width:640px}
+.ct p{color:var(--lime);margin:14px 0 0;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a,.links button{background:rgba(230,245,200,.12);color:#fff}
+.links .b1{background:var(--lime);color:var(--g)}
+.foot{background:var(--g);color:#a8c7bb;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
+.foot .wrap{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+<div>
+<h2 class="rv">Let's talk about your data problem.</h2>
+<p class="rv">Badalkukreja2002@gmail.com · New Delhi</p>
+</div>
+<div class="links rv">
+<button class="btn b1" id="copy" type="button">Copy email</button>
+<a class="btn" href="https://www.linkedin.com/in/badal-b7b136261/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/Badal214112-gif" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div></section>
+<footer class="foot"><div class="wrap"><span>© 2026 Badal</span><span>Built with HTML, CSS, GSAP</span></div></footer>
+
+<style>
+.cs{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.cs[hidden]{display:none}
+.cbar{position:sticky;top:0;z-index:2;background:var(--g);color:#fff}
+.cbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.back{background:rgba(230,245,200,.14);color:#fff;border:0;border-radius:10px;min-height:44px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer}
+.chero{background:var(--g);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,72px)}
+.chero .k{color:var(--lime);font-weight:600;font-size:14px}
+.chero h2{font-size:clamp(34px,5vw,58px);margin:10px 0 14px;max-width:900px}
+.chero p{color:#d6e6dd;font-size:18px;max-width:720px;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{background:rgba(230,245,200,.14);color:var(--lime);font-size:13px;padding:6px 12px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-bottom:1px solid var(--line)}
+.kpi{padding:24px 20px;border-inline-start:1px solid var(--line)}
+.kpi:first-child{border:0;padding-inline-start:0}
+.kpi b{display:block;font:800 clamp(32px,3.6vw,46px)/1.05 'Inter Tight',sans-serif;color:var(--coral)}
+.kpi>span{font-size:14px;color:var(--mut)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cgrid h3{font-size:24px;margin-bottom:12px}
+.cgrid p,.cgrid li{color:var(--mut);font-size:16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font:700 13px Inter,sans-serif;display:grid;place-items:center}
+.waf{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:440px;margin:8px 0 10px}
+.waf i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.waf i.f{background:var(--coral)}
+.cap{font-size:13px;color:var(--mut)}
+.rbar{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-width:460px}
+.rbar.pr div:nth-child(2n){margin-bottom:10px}
+.charts{display:flex;flex-direction:column;gap:10px}
+.flow{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:22px;max-width:480px}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.flow li.hi{background:var(--ink);color:#fff;border-color:var(--ink)}.flow li.hi span{color:#c8d6d2}
+.flow li+li::before{content:"↓";position:absolute;top:-21px;left:24px;font-size:16px;color:var(--coral);font-weight:700}
+.flow strong{display:block;font-size:15px}.flow span{font-size:14px;color:var(--mut)}
+.charts .cap{margin:0 0 18px}
+.colc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;max-width:520px;margin-top:6px}
+.colc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.colc em{width:100%;border-radius:6px 6px 0 0;background:var(--g);display:block}
+.colc em.hi{background:var(--coral)}.colc em.lo{background:#c9b8a6}
+.colc b{font-size:11px;color:var(--mut);font-weight:600}
+.colc span{font-size:12px;color:var(--mut)}
+@media(max-width:520px){.colc b{display:none}}
+.rbar div{display:grid;grid-template-columns:10em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.rbar em{display:block;height:14px;border-radius:7px;background:var(--g);font-style:normal}
+.rbar em.hi{background:var(--coral)}
+.rbar b{text-align:right;white-space:nowrap}
+.find{display:flex;flex-direction:column;gap:12px}
+.find div{border-inline-start:4px solid var(--coral);padding:4px 0 4px 14px}
+.find strong{display:block;color:var(--tx)}
+.clinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.clinks a{background:var(--g);color:#fff}.clinks a+a{background:var(--card);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.kpi{border:0;padding-inline:0}.waf{grid-template-columns:repeat(10,minmax(0,1fr))}}
+</style>
+<div class="cs" id="cs" hidden role="dialog" aria-modal="true" aria-labelledby="csh"></div>
+
+<style>
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--coral);color:var(--ink);border:0;border-radius:999px;min-height:52px;padding:12px 20px;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .2s}
+.fab:hover{transform:translateY(-3px)}
+.fab i{width:9px;height:9px;border-radius:50%;background:var(--g);animation:pulse 2s infinite}
+.chat{position:fixed;right:20px;bottom:84px;z-index:50;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));background:var(--bg);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.chat[hidden]{display:none}
+.chd{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chd b{font:700 16px 'Inter Tight',sans-serif}.chd small{display:block;color:#a9bbb5;font-size:12px}
+.chx{background:none;border:0;color:#fff;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.b{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m.t{color:var(--mut);font-style:italic}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.sug button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cf input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--tx)}
+.cf button{background:var(--g);color:#fff;border:0;border-radius:12px;min-width:56px;font:600 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:520px){.fab span{display:none}.fab{padding:12px 16px}}
+</style>
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="chat"><i></i><span>Ask my AI assistant</span><b aria-hidden="true">✦</b></button>
+<section class="chat" id="chat" hidden aria-label="Ask Badal's AI assistant">
+<div class="chd"><div><b>Ask Badal's AI</b><small>Answers from my resume and projects</small></div><button class="chx" id="chx" type="button" aria-label="Close chat">×</button></div>
+<div class="msgs" id="msgs" aria-live="polite"><div class="m b">Hi! I'm Badal's AI assistant. Ask me about his projects, skills or experience.</div></div>
+<div class="sug" id="sug"><button type="button">What analytics projects has he done?</button><button type="button">What is he learning in AI?</button><button type="button">Tell me about his internships</button></div>
+<form class="cf" id="cf"><label for="cq" class="sr" style="position:absolute;left:-9999px">Your question</label><input id="cq" maxlength="500" autocomplete="off" placeholder="Ask anything about Badal…"><button type="submit">Send</button></form>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+/* All site content lives in content.json — edit that file to update the site. */
+fetch("content.json").then(r=>r.json()).then(DATA=>{
+
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ext='target="_blank" rel="noopener"';
+$("ana").innerHTML=DATA.analytics.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small>Case study →</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small>${esc(p.meta)} ↗</small></a></li>`).join("");
+
+/* case study view (hash routing: #slug) */
+const cs=$("cs");let lastFocus=null;
+const chartHTML=ch=>{let h=`<h3 style="font-size:19px;margin-top:4px">${esc(ch.title)}</h3>`;
+ if(ch.type==="waffle"){const n=Math.round(ch.pct);h+=`<div class="waf" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div>`}
+ if(ch.type==="bars"){const mx=Math.max(...ch.rows.map(r=>r[1]));h+=`<div class="rbar${ch.pairs?" pr":""}">${ch.rows.map(r=>`<div><span${r[2]?"":' style="color:var(--mut)"'}>${esc(r[0])}</span><em class="${r[2]?"hi":""}" style="width:${r[1]/mx*100}%"></em><b>${esc(r[1])}${esc(ch.unit||"")}</b></div>`).join("")}</div>`}
+ if(ch.type==="cols"){const mx=Math.max(...ch.rows.map(r=>r[1])),mn=Math.min(...ch.rows.map(r=>r[1]));h+=`<div class="colc" style="grid-template-columns:repeat(${ch.rows.length},minmax(0,1fr))" role="img" aria-label="${esc(ch.title)}">${ch.rows.map(r=>`<div><b>${esc(r[1])}</b><em class="${r[1]===mx?"hi":r[1]===mn?"lo":""}" style="height:${Math.round(r[1]/mx*150)}px"></em><span>${esc(r[0])}</span></div>`).join("")}</div>`}
+ if(ch.type==="flow"){h+=`<ol class="flow">${ch.rows.map(r=>`<li class="${r[2]?"hi":""}"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></li>`).join("")}</ol>`}
+ return h+`<p class="cap">${esc(ch.cap||"")}</p>`};
+const caseHTML=(p)=>{const c=p.cs;return `
+<div class="cbar"><div class="wrap"><strong>Case study</strong><button class="back" id="back" type="button">← Back to work</button></div></div>
+<div class="chero"><div class="wrap"><span class="k">${p.status?"AI Lab · "+esc(p.status):"Analytics · "+esc(p.meta)}</span><h2 id="csh">${esc(c.title)}</h2><p>${esc(c.summary)}</p><div class="tools">${c.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></div>
+<div class="kpis wrap">${c.kpis.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
+<div class="band"><div class="wrap cgrid">
+<div><h3>${esc(c.h1||"The problem")}</h3><p>${esc(c.problem)}</p><p><strong>${esc(c.dataLabel||"Data")}:</strong> ${esc(c.data)}</p></div>
+<div class="charts">${(c.charts||[]).map(chartHTML).join("")}</div>
+</div></div>
+<div class="band" style="background:var(--card)"><div class="wrap cgrid">
+<div><h3>${esc(c.h2||"How I approached it")}</h3><ol class="steps">${c.steps.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+<div><h3>${esc(c.h3||"What I found")}</h3><div class="find">${c.findings.map(f=>`<div><strong>${esc(f[0])}</strong>${esc(f[1])}</div>`).join("")}</div>
+<h3 style="margin-top:28px">${esc(c.h4||"What I recommended")}</h3><p>${esc(c.reco)}</p>
+<div class="clinks">${c.links.map(l=>`<a class="btn" href="${esc(l[1])}" ${ext}>${esc(l[0])} ↗</a>`).join("")}</div></div>
+</div></div>`};
+const route=()=>{const slug=location.hash.slice(1);const p=[...DATA.analytics,...DATA.ai].find(x=>x.slug&&x.slug===slug);
+ if(p){lastFocus=document.activeElement;cs.innerHTML=caseHTML(p);cs.hidden=false;cs.scrollTop=0;document.body.style.overflow="hidden";
+  $("back").addEventListener("click",()=>{location.hash="doors"});$("back").focus();
+  if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.from(cs,{opacity:0,y:30,duration:.45,ease:"power3.out"});gsap.from(cs.querySelectorAll(".kpi,.waf i.f,.colc em,.flow li,.steps li,.find div"),{opacity:0,y:16,duration:.5,stagger:.03,delay:.2})}}
+ else if(!cs.hidden){cs.hidden=true;cs.innerHTML="";document.body.style.overflow=""}};
+/* ---- AI chat (calls /api/chat on the deployed site) ---- */
+const fab=$("fab"),chat=$("chat"),msgs=$("msgs"),cq=$("cq");const hist=[];let busy=false;
+const add=(t,c)=>{const d=document.createElement("div");d.className="m "+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const openChat=o=>{chat.hidden=!o;fab.setAttribute("aria-expanded",o);if(o)cq.focus()};
+fab.addEventListener("click",()=>openChat(chat.hidden));$("chx").addEventListener("click",()=>openChat(false));
+const ask=async q=>{q=q.trim();if(!q||busy)return;busy=true;$("sug").hidden=true;add(q,"u");hist.push({role:"user",content:q});cq.value="";const t=add("Thinking…","b t");
+ try{const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})});
+  if(!r.ok)throw 0;const j=await r.json();t.className="m b";t.textContent=j.reply||"Sorry, I couldn't answer that.";hist.push({role:"assistant",content:t.textContent})}
+ catch{t.className="m b";t.textContent="The assistant is not reachable right now. You can email Badal at "+DATA.profile.email+".";hist.pop()}
+ busy=false;msgs.scrollTop=msgs.scrollHeight};
+$("cf").addEventListener("submit",e=>{e.preventDefault();ask(cq.value)});
+$("sug").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
+addEventListener("hashchange",route);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!cs.hidden)location.hash="doors"});
+route();
+$("ai").innerHTML=DATA.ai.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} · Case study →</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} ↗</small></a></li>`).join("");
+$("tl").insertAdjacentHTML("beforeend",DATA.jobs.map(j=>`<article class="job rv"><div class="jh"><h3>${esc(j.role)}</h3><time>${esc(j.when)}</time></div><div class="co">${esc(j.co)}</div><ul>${j.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></article>`).join(""));
+$("cg").innerHTML=DATA.certs.map(c=>`<a class="cert rv" href="${esc(c.url)}" ${ext}><span class="is">${esc(c.by)}</span><h3>${esc(c.name)}</h3><span class="st2 ${c.done?"done":"prog"}">${c.done?"Completed · view credential ↗":"In progress"}</span></a>`).join("");
+
+/* split headline into words */
+const h=document.querySelector(".split");
+h.innerHTML=h.innerHTML.replace(/(<em>)?([^\s<]+)(<\/em>)?/g,(m,a,w,b)=>`<span class="w"><span>${a||""}${w}${b||""}</span></span>`);
+
+/* rotating skill word */
+let ri=0;const rot=$("rot");
+setInterval(()=>{ri=(ri+1)%DATA.rotate.length;
+ if(window.gsap){gsap.to(rot,{y:-12,opacity:0,duration:.25,onComplete(){rot.textContent=DATA.rotate[ri];gsap.fromTo(rot,{y:12,opacity:0},{y:0,opacity:1,duration:.3})}})}else rot.textContent=DATA.rotate[ri]},2200);
+
+/* copy email */
+$("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("Badalkukreja2002@gmail.com");e.target.textContent="Copied ✓"}catch{e.target.textContent="Badalkukreja2002@gmail.com"}setTimeout(()=>e.target.textContent="Copy email",2200)});
+
+/* door cursor glow */
+const d2=document.querySelector(".d2"),gl=d2.querySelector(".glow");
+d2.addEventListener("pointermove",e=>{const r=d2.getBoundingClientRect();gl.style.left=(e.clientX-r.left)+"px";gl.style.top=(e.clientY-r.top)+"px"});
+
+/* sticky header shadow */
+const top=$("top");addEventListener("scroll",()=>top.classList.toggle("sh",scrollY>10),{passive:true});
+
+document.body.classList.remove("no-js");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const counters=document.querySelectorAll(".cnt");
+const setFinal=()=>counters.forEach(c=>c.textContent=Number(c.dataset.to).toFixed(+c.dataset.dec||0));
+
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".split .w>span",{yPercent:110,duration:.9,ease:"power4.out",stagger:.06,delay:.15});
+ gsap.from(".hero .pill,.hero .roles,.hero .lead,.hero .cta",{y:20,opacity:0,duration:.7,stagger:.12,delay:.5});
+ gsap.from(".ph",{scale:.9,opacity:0,duration:1,ease:"power3.out",delay:.3});
+ gsap.utils.toArray(".rv").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+ counters.forEach(c=>{const o={v:0},to=+c.dataset.to,d=+c.dataset.dec||0;
+  gsap.to(o,{v:to,duration:1.8,ease:"power2.out",scrollTrigger:{trigger:c,start:"top 90%"},onUpdate(){c.textContent=o.v.toFixed(d)}})});
+ gsap.to("#bar",{height:"calc(100% - 16px)",ease:"none",scrollTrigger:{trigger:"#tl",start:"top 70%",end:"bottom 60%",scrub:true}});
+}else{
+ document.querySelectorAll(".rv").forEach(el=>{el.style.opacity=1;el.style.transform="none"});
+ setFinal();
+}
+}).catch(()=>{document.body.classList.remove("no-js");document.querySelectorAll(".rv").forEach(el=>{el.style.opacity=1;el.style.transform="none"})});
+}
+</script>
+</body>
+</html>

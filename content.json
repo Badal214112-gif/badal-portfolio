@@ -1,0 +1,1044 @@
+{
+ "profile": {
+  "name": "Badal",
+  "location": "New Delhi, India",
+  "email": "Badalkukreja2002@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/badal-b7b136261/",
+  "github": "https://github.com/Badal214112-gif",
+  "education": "B.Tech in Chemical Engineering with a Minor in Computer Science, Delhi Technological University (2022 – Jun 2026)",
+  "lookingFor": "Open to analytics and tech roles",
+  "skills": {
+   "Analytics": [
+    "SQL",
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Power BI",
+    "EDA",
+    "KPI analysis",
+    "Hypothesis testing",
+    "Root cause analysis"
+   ],
+   "Tools": [
+    "MySQL",
+    "Google BigQuery",
+    "Excel",
+    "Looker Studio",
+    "Streamlit",
+    "JIRA",
+    "Git",
+    "Agile",
+    "Scrum"
+   ],
+   "AI & Automation": [
+    "LLM & API integration",
+    "LangChain",
+    "LangGraph",
+    "RAG",
+    "Prompt engineering",
+    "Data ingestion"
+   ],
+   "Learning now": [
+    "Agentic AI",
+    "MCP (Model Context Protocol)",
+    "AWS Cloud"
+   ]
+  },
+  "extra": [
+   "Co-Head, Design Team (DTU-AUV), Feb – Sep 2024: led visual identity, promotional assets and event logistics for showcases with 100+ participants",
+   "Tutored 100+ students over 5 years (Classes 11 and 12)"
+  ]
+ },
+ "analytics": [
+  {
+   "name": "UPI Fraud Transaction Analysis",
+   "meta": "BigQuery · Looker",
+   "slug": "upi-fraud",
+   "url": "https://datastudio.google.com/u/0/reporting/384f4d14-74c7-49dc-97fa-6e1495f6fee7/page/dqYyF",
+   "cs": {
+    "title": "Finding the signals behind UPI fraud",
+    "summary": "An end-to-end SQL case study on 20K UPI transactions: which users, devices and behaviours carry the most fraud risk — and what rules would catch it.",
+    "tools": [
+     "SQL",
+     "Google BigQuery",
+     "CTEs",
+     "Window functions",
+     "Looker Studio"
+    ],
+    "kpis": [
+     [
+      "20K",
+      "transactions analysed"
+     ],
+     [
+      "₹17.5M",
+      "transaction volume"
+     ],
+     [
+      "3.82%",
+      "fraud rate"
+     ],
+     [
+      "up to 3.8x",
+      "fraud on risky segments"
+     ]
+    ],
+    "problem": "Payment apps must catch fraud early without blocking genuine users. The question: which signals in transaction, user and merchant data separate risky payments from normal ones?",
+    "data": "Four linked BigQuery tables — transactions, users, merchants and fraud labels.",
+    "steps": [
+     "Validated data quality and fixed inconsistencies",
+     "Cleaned and joined the four tables",
+     "Built KPIs: volume, average amount, fraud rate",
+     "Profiled user and merchant behaviour",
+     "Used CTEs and window functions to isolate fraud patterns",
+     "Built an interactive Looker Studio dashboard"
+    ],
+    "charts": [
+     {
+      "type": "waffle",
+      "title": "Fraud at a glance",
+      "pct": 3.82,
+      "cap": "Each square = 1% of transactions. About 3.82% were fraud."
+     },
+     {
+      "type": "bars",
+      "title": "Fraud rate: risky vs normal",
+      "unit": "%",
+      "rows": [
+       [
+        "New device",
+        12.4,
+        1
+       ],
+       [
+        "Known device",
+        3.2,
+        0
+       ],
+       [
+        "IP mismatch",
+        9.8,
+        1
+       ],
+       [
+        "IP matches",
+        3.6,
+        0
+       ],
+       [
+        "KYC not verified",
+        5.7,
+        1
+       ],
+       [
+        "KYC verified",
+        3.5,
+        0
+       ],
+       [
+        "Night-time",
+        5.3,
+        1
+       ],
+       [
+        "Daytime",
+        3.1,
+        0
+       ]
+      ],
+      "pairs": true,
+      "cap": "Computed from the project's 20,000-row dataset."
+     }
+    ],
+    "findings": [
+     [
+      "New devices are the strongest signal",
+      "12.4% fraud vs 3.2% on known devices — about 3.8x higher."
+     ],
+     [
+      "IP mismatch and unverified KYC add risk",
+      "About 2.7x and 1.6x higher fraud than their safe counterparts."
+     ],
+     [
+      "Night-time payments",
+      "5.3% fraud vs 3.1% in the day — about 1.7x higher."
+     ],
+     [
+      "Payment apps and merchant categories",
+      "Fraud compared side by side to spot weak spots."
+     ]
+    ],
+    "reco": "Rule-based alerts on high-risk signals, plus step-up authentication (extra verification) for new devices and unverified KYC accounts.",
+    "links": [
+     [
+      "Open live dashboard",
+      "https://datastudio.google.com/u/0/reporting/384f4d14-74c7-49dc-97fa-6e1495f6fee7/page/dqYyF"
+     ],
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/FRAUD-UPI-TRANSACTION-ANALYSIS"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Mobile Sales & Business Performance",
+   "meta": "SQL · Power BI",
+   "slug": "mobile-sales",
+   "url": "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT",
+   "cs": {
+    "title": "Where ₹76.9 Cr of mobile sales really comes from",
+    "summary": "An end-to-end sales analysis of ~4,000 transactions (2021–2024) across cities, brands, months and payment methods — turned into an interactive Power BI dashboard.",
+    "tools": [
+     "Python",
+     "Pandas",
+     "MySQL",
+     "SQLAlchemy",
+     "Hypothesis testing",
+     "Power BI"
+    ],
+    "kpis": [
+     [
+      "~4,000",
+      "transactions"
+     ],
+     [
+      "₹76.9 Cr",
+      "total revenue"
+     ],
+     [
+      "43%",
+      "revenue from Delhi + Mumbai"
+     ],
+     [
+      "p = 0.04",
+      "premium vs budget t-test"
+     ]
+    ],
+    "problem": "A mobile retailer wants to know where to expand, what to stock and when to run promotions. Which cities, brands and months actually drive revenue?",
+    "data": "Transaction-level sales from 2021–2024: brand, model, units, price, city, payment method, customer age and ratings.",
+    "charts": [
+     {
+      "type": "bars",
+      "title": "Revenue share by city",
+      "unit": "%",
+      "rows": [
+       [
+        "Delhi",
+        26.5,
+        1
+       ],
+       [
+        "Mumbai",
+        16.5,
+        1
+       ],
+       [
+        "Ranchi (next best)",
+        4,
+        0
+       ],
+       [
+        "Chennai",
+        4,
+        0
+       ]
+      ],
+      "cap": "Delhi and Mumbai together bring in 43% of revenue; no other city passes 4%."
+     },
+     {
+      "type": "cols",
+      "title": "Revenue by month (₹ Cr, all years)",
+      "rows": [
+       [
+        "J",
+        6.83
+       ],
+       [
+        "F",
+        5.88
+       ],
+       [
+        "M",
+        6.9
+       ],
+       [
+        "A",
+        6.25
+       ],
+       [
+        "M",
+        6.81
+       ],
+       [
+        "J",
+        6.18
+       ],
+       [
+        "J",
+        6.96
+       ],
+       [
+        "A",
+        6.16
+       ],
+       [
+        "S",
+        5.69
+       ],
+       [
+        "O",
+        6.47
+       ],
+       [
+        "N",
+        6.38
+       ],
+       [
+        "D",
+        6.42
+       ]
+      ],
+      "cap": "July peaks; September is the weakest month — an 11–15% seasonal swing."
+     }
+    ],
+    "steps": [
+     "Cleaned data in Pandas: duplicates, dates, missing values, mixed day names",
+     "Engineered total sale and rating-status columns",
+     "Loaded into MySQL with SQLAlchemy and ran revenue queries",
+     "Explored trends by city, brand, month and payment method",
+     "Ran a two-sample t-test: premium vs budget brands",
+     "Built an interactive Power BI dashboard"
+    ],
+    "findings": [
+     [
+      "Revenue is concentrated",
+      "Delhi and Mumbai drive ~43% of revenue — a clear signal for where to expand next."
+     ],
+     [
+      "Premium brands earn more per sale",
+      "Apple, Samsung and OnePlus bring higher revenue per transaction than Vivo and Xiaomi (t-test, p = 0.04)."
+     ],
+     [
+      "Demand is seasonal",
+      "Monthly revenue swings 11–15%, peaking in July and dipping in September."
+     ],
+     [
+      "UPI leads payments",
+      "26.4% of transactions are paid by UPI, ahead of cards and cash."
+     ]
+    ],
+    "reco": "Use Delhi and Mumbai as the template for regional expansion, tilt inventory toward premium brands, stock up before the July peak, and run UPI-linked promotions.",
+    "links": [
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Hospital ER Analytics (9,216 visits)",
+   "meta": "Python · SQL · Excel",
+   "slug": "hospital-er",
+   "url": "https://github.com/Badal214112-gif/HEALTHCARE-ANALYTICS-PROJECT",
+   "cs": {
+    "title": "What 9,216 ER visits say about waiting time",
+    "summary": "An analysis of 19 months of hospital emergency-room visits — patient load, waiting time, admissions and satisfaction — built into an Excel dashboard.",
+    "tools": [
+     "Python",
+     "Pandas",
+     "MySQL",
+     "Correlation analysis",
+     "Excel",
+     "Pivot tables"
+    ],
+    "kpis": [
+     [
+      "9,216",
+      "ER visits analysed"
+     ],
+     [
+      "35.3 min",
+      "average wait time"
+     ],
+     [
+      "59%",
+      "waited over 30 min"
+     ],
+     [
+      "27%",
+      "gave a satisfaction score"
+     ]
+    ],
+    "problem": "An emergency room needs to plan staff and cut waiting. How busy is it, how long do patients wait, and does waiting time affect patient satisfaction?",
+    "data": "9,216 ER visits from Apr 2023 to Oct 2024: admission time, age, gender, department referral, admission flag, wait time and satisfaction score (0–10).",
+    "charts": [
+     {
+      "type": "bars",
+      "title": "Patients by wait time",
+      "unit": "%",
+      "rows": [
+       [
+        "10–20 min",
+        21.1,
+        0
+       ],
+       [
+        "21–30 min",
+        19.6,
+        0
+       ],
+       [
+        "31–40 min",
+        19.4,
+        1
+       ],
+       [
+        "41–50 min",
+        19.8,
+        1
+       ],
+       [
+        "51–60 min",
+        20.1,
+        1
+       ]
+      ],
+      "cap": "59.3% of patients waited more than 30 minutes."
+     },
+     {
+      "type": "cols",
+      "title": "Average satisfaction (0–10) by wait time",
+      "rows": [
+       [
+        "10–20",
+        5.21
+       ],
+       [
+        "21–30",
+        4.84
+       ],
+       [
+        "31–40",
+        4.82
+       ],
+       [
+        "41–50",
+        5.09
+       ],
+       [
+        "51–60",
+        4.97
+       ]
+      ],
+      "cap": "Scores stay between 4.8 and 5.2 at every wait level. Correlation: −0.02."
+     }
+    ],
+    "steps": [
+     "Cleaned data in Pandas: dates, data types, missing referrals, inconsistent gender labels",
+     "Built age groups and satisfaction bands",
+     "Loaded into MySQL and ran SQL queries on load, wait and satisfaction",
+     "Analysed daily volume, weekdays, referrals and admissions",
+     "Measured the correlation between wait time and satisfaction",
+     "Built an Excel dashboard with pivot tables and charts"
+    ],
+    "findings": [
+     [
+      "Most patients wait over 30 minutes",
+      "Average wait is 35.3 minutes; 59% of patients wait longer than 30."
+     ],
+     [
+      "Wait time does not explain satisfaction",
+      "Correlation is −0.02. Average scores sit between 4.8 and 5.2 whether patients waited 15 or 55 minutes."
+     ],
+     [
+      "Satisfaction data is thin",
+      "Only 2,517 of 9,216 patients (27%) gave a score, averaging 5.0 out of 10."
+     ],
+     [
+      "Daily volume swings more than weekdays",
+      "16 patients a day on average, ranging from 7 to 30. Saturday is busiest (1,377 visits), Wednesday quietest (1,260)."
+     ],
+     [
+      "Most patients arrive without a referral",
+      "58.6% of visits have no department referral."
+     ]
+    ],
+    "reco": "Set a 30-minute wait target and track it daily. Collect a score from every patient at discharge, so satisfaction can be measured reliably. With fuller feedback, study what drives satisfaction beyond wait time. Plan staffing around daily volume swings rather than the weekday.",
+    "links": [
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/HEALTHCARE-ANALYTICS-PROJECT"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Blinkit Sales Analysis Dashboard",
+   "meta": "Excel · Pivot tables",
+   "slug": "blinkit-sales",
+   "url": "https://github.com/Badal214112-gif/BLINKIT-SALES-ANALYSIS-DASHBOARD",
+   "cs": {
+    "title": "Which outlets and categories drive Blinkit's grocery sales",
+    "summary": "An Excel analysis of 8,523 item-level sales across 10 outlets and 16 categories, built into an interactive dashboard with slicers.",
+    "tools": [
+     "Excel",
+     "Pivot tables",
+     "Charts",
+     "Slicers",
+     "Data cleaning"
+    ],
+    "kpis": [
+     [
+      "₹1.20M",
+      "total sales"
+     ],
+     [
+      "8,523",
+      "item sales records"
+     ],
+     [
+      "10",
+      "outlets compared"
+     ],
+     [
+      "3.9 / 5",
+      "average item rating"
+     ]
+    ],
+    "problem": "A quick-commerce grocery business wants to know where its sales come from: which outlet types, city tiers and product categories deserve more focus.",
+    "data": "8,523 records of 1,559 items: category, fat content, outlet type, size, city tier, establishment year, item visibility, weight, sales and rating.",
+    "charts": [
+     {
+      "type": "bars",
+      "title": "Sales share by category (top 6 of 16)",
+      "unit": "%",
+      "rows": [
+       [
+        "Fruits & Vegetables",
+        14.8,
+        1
+       ],
+       [
+        "Snack Foods",
+        14.6,
+        1
+       ],
+       [
+        "Household",
+        11.3,
+        0
+       ],
+       [
+        "Frozen Foods",
+        9.9,
+        0
+       ],
+       [
+        "Dairy",
+        8.4,
+        0
+       ],
+       [
+        "Canned",
+        7.5,
+        0
+       ]
+      ],
+      "cap": "The top 5 categories make up 59% of all sales."
+     },
+     {
+      "type": "bars",
+      "title": "Sales share by outlet type",
+      "unit": "%",
+      "rows": [
+       [
+        "Supermarket Type 1",
+        65.5,
+        1
+       ],
+       [
+        "Grocery Store",
+        12.6,
+        0
+       ],
+       [
+        "Supermarket Type 2",
+        10.9,
+        0
+       ],
+       [
+        "Supermarket Type 3",
+        10.9,
+        0
+       ]
+      ],
+      "cap": "Average sale per item stays at 140–142 in every outlet type."
+     }
+    ],
+    "steps": [
+     "Reviewed and cleaned the raw sales table",
+     "Built KPI pivots: total sales, average sales, item count, average rating",
+     "Broke sales down by category, fat content, outlet type, size, tier and year",
+     "Added charts for each view",
+     "Linked slicers so every chart filters together",
+     "Assembled a one-page interactive dashboard"
+    ],
+    "findings": [
+     [
+      "Supermarket Type 1 dominates",
+      "65.5% of sales come from Supermarket Type 1 outlets."
+     ],
+     [
+      "Tier 3 cities sell the most",
+      "Tier 3 outlets bring 39.3% of sales, ahead of Tier 2 (32.7%) and Tier 1 (28.0%)."
+     ],
+     [
+      "Volume, not ticket size, drives the gap",
+      "Average sale per item is 140–142 in every tier, size and outlet type, so outlets win by stocking and selling more items."
+     ],
+     [
+      "Two categories lead",
+      "Fruits & vegetables (14.8%) and snack foods (14.6%) top the 16 categories."
+     ],
+     [
+      "Data gaps to fix",
+      "1,463 items (17%) have no weight and 526 show zero shelf visibility."
+     ]
+    ],
+    "reco": "Grow assortment in Supermarket Type 1 and Tier 3 outlets, where sales already concentrate. Keep fruits, vegetables and snacks well stocked. Fix missing item weights and zero-visibility records before deeper analysis.",
+    "links": [
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/BLINKIT-SALES-ANALYSIS-DASHBOARD"
+     ]
+    ]
+   }
+  }
+ ],
+ "ai": [
+  {
+   "name": "AI Product Intelligence Copilot",
+   "status": "Live",
+   "slug": "product-copilot",
+   "url": "https://ai-feedback-copilot.streamlit.app/",
+   "cs": {
+    "title": "A copilot that lets product teams talk to 23K customer reviews",
+    "summary": "Ask in plain English or Hinglish — the copilot writes SQL for the numbers, retrieves matching reviews for the reasons, and answers in one streamed reply.",
+    "tools": [
+     "Python",
+     "LangGraph",
+     "LangChain",
+     "Groq",
+     "RAG",
+     "FAISS",
+     "Query expansion",
+     "MMR",
+     "SQLite",
+     "Streamlit"
+    ],
+    "kpis": [
+     [
+      "23K+",
+      "reviews in the default dataset"
+     ],
+     [
+      "~4 sec",
+      "typical response time"
+     ],
+     [
+      "Top 5",
+      "reviews retrieved per question"
+     ],
+     [
+      "CSV / Excel",
+      "upload your own data"
+     ]
+    ],
+    "h1": "Why I built it",
+    "dataLabel": "Default data",
+    "problem": "Product teams sit on thousands of reviews but need an analyst to write SQL or read feedback by hand. I wanted anyone on the team to just ask: how many low ratings, and why are customers unhappy?",
+    "data": "Women's clothing e-commerce reviews: rating, review text, age, recommendation flag and product class.",
+    "charts": [
+     {
+      "type": "flow",
+      "title": "How a question flows through the copilot",
+      "rows": [
+       [
+        "Your question",
+        "Start with a data overview, then ask anything — in English or Hinglish",
+        0
+       ],
+       [
+        "Analysis step (LangGraph)",
+        "For numbers, the LLM writes a SQL query and runs it on SQLite",
+        1
+       ],
+       [
+        "Query expansion",
+        "The LLM rewrites the question with feedback synonyms and keywords before searching",
+        1
+       ],
+       [
+        "Retrieval step (RAG)",
+        "FAISS searches metadata-enriched review chunks (rating + product class) and returns the 5 most relevant, varied reviews using MMR",
+        1
+       ],
+       [
+        "Groq LLM",
+        "Combines SQL results, reviews and chat history into one answer",
+        0
+       ],
+       [
+        "Answer + memory",
+        "Streamed to the screen and saved to the chat session in SQLite",
+        0
+       ]
+      ],
+      "cap": "Recommendations mode also pulls live market context from a web search."
+     }
+    ],
+    "h2": "How I built it",
+    "steps": [
+     "Loaded reviews into an in-memory SQLite table for text-to-SQL",
+     "Indexed reviews in FAISS with all-MiniLM-L6-v2, adding rating and product class to every chunk (metadata indexing)",
+     "Added query expansion and MMR retrieval for more relevant, less repetitive results",
+     "Built a LangGraph workflow: analysis node, then retrieval node",
+     "Used Groq for fast inference, with temperature 0 for consistent answers",
+     "Added multi-session chat history stored in SQLite",
+     "Added CSV/Excel upload that auto-detects the review column"
+    ],
+    "h3": "What it can do",
+    "findings": [
+     [
+      "Give a data overview first",
+      "Tells you what the dataset holds: rows, columns and the kind of data inside."
+     ],
+     [
+      "Answer number questions",
+      "Counts, averages and distributions through LLM-written SQL."
+     ],
+     [
+      "Explain the why",
+      "Pulls real customer reviews as evidence for complaints and sentiment."
+     ],
+     [
+      "Recommend next steps",
+      "Mixes review evidence with live web context for 2–3 product recommendations."
+     ],
+     [
+      "Remember the conversation",
+      "Separate chat sessions you can switch between."
+     ]
+    ],
+    "h4": "What I'm improving next",
+    "reco": "This is a working prototype I keep improving. Next: index all 23K+ reviews instead of the first 5,000, add keyword (BM25) search alongside vector search, and validate generated SQL before it runs.",
+    "links": [
+     [
+      "Try the live demo",
+      "https://ai-feedback-copilot.streamlit.app/"
+     ],
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/PRODUCT-FEEDBACK-INTELLIGENCE-DECISION-COPILOT"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Data Analysis & Business Recommendation Agent",
+   "status": "Live",
+   "slug": "data-analysis-agent",
+   "url": "https://data-analysis-and-business-insight-ez7ud9dftkkhwhansuddhv.streamlit.app/",
+   "cs": {
+    "title": "From raw spreadsheet to executive report in one chat",
+    "summary": "Upload any CSV or Excel file: the agent inspects it, offers to clean it, answers questions about it, and turns the whole conversation into a management-ready PDF.",
+    "tools": [
+     "Python",
+     "LangGraph",
+     "LangChain",
+     "Groq",
+     "ChromaDB",
+     "Sentence Transformers",
+     "Pandas",
+     "ReportLab",
+     "Streamlit"
+    ],
+    "kpis": [
+     [
+      "CSV + Excel",
+      "multi-file upload"
+     ],
+     [
+      "1-click",
+      "data cleaning"
+     ],
+     [
+      "PDF",
+      "executive report export"
+     ],
+     [
+      "10",
+      "saved chat sessions"
+     ]
+    ],
+    "h1": "Why I built it",
+    "dataLabel": "Input",
+    "problem": "Every analysis starts the same way: open the file, check rows and nulls, clean it, explore it, then write a summary for managers. I wanted one tool that does that whole loop through a chat.",
+    "data": "Any CSV or Excel files the user uploads — several at once, switchable from a dropdown.",
+    "charts": [
+     {
+      "type": "flow",
+      "title": "How the agent works",
+      "rows": [
+       [
+        "Upload",
+        "One or more CSV / Excel files",
+        0
+       ],
+       [
+        "Instant inspection",
+        "Rows, columns and missing values per column, shown automatically",
+        0
+       ],
+       [
+        "Clean or analyse",
+        "User chooses: drop missing rows, or go straight to analysis",
+        1
+       ],
+       [
+        "RAG analysis (LangGraph)",
+        "Data is chunked into ChromaDB; the most relevant chunks go to the Groq LLM with the question",
+        1
+       ],
+       [
+        "Export",
+        "Clean CSV for Looker Studio, or an AI-written executive PDF report",
+        0
+       ]
+      ],
+      "cap": "Each step keeps state through a LangGraph workflow."
+     }
+    ],
+    "h2": "How I built it",
+    "steps": [
+     "Built a Pandas inspection step that reports rows, columns and nulls",
+     "Added cleaning options: drop rows, fill with zero, or fill numeric columns with the mean",
+     "Chunked the data and embedded it into ChromaDB with all-MiniLM-L6-v2",
+     "Built a LangGraph analysis node that answers with retrieved context via Groq",
+     "Generated executive PDF reports from the chat with ReportLab",
+     "Stored chat sessions in SQLite, keeping the latest 10"
+    ],
+    "h3": "What it can do",
+    "findings": [
+     [
+      "Inspect any dataset instantly",
+      "Shows shape and column-wise missing values the moment a file is selected."
+     ],
+     [
+      "Clean on request",
+      "Asks whether to clean or analyse, then applies the choice."
+     ],
+     [
+      "Answer and recommend",
+      "Short, direct answers and business insight from the data."
+     ],
+     [
+      "Hand off the results",
+      "Clean CSV ready for Looker Studio, plus a PDF with key findings, insights and recommendations."
+     ]
+    ],
+    "h4": "What I'm improving next",
+    "reco": "Run exact calculations with code instead of only text retrieval for large files, and cache the vector index so it is not rebuilt for every question.",
+    "links": [
+     [
+      "Try the live demo",
+      "https://data-analysis-and-business-insight-ez7ud9dftkkhwhansuddhv.streamlit.app/"
+     ],
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/Data-Analysis-and-Business-Insight"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Quick Stock Market Analysis Agent",
+   "status": "Live",
+   "slug": "stock-agent",
+   "url": "https://quick-stock-market-analysis-agent-qdxalgekr9yzy4gy4exbby.streamlit.app/",
+   "cs": {
+    "title": "Explaining a company's financial health in plain language",
+    "summary": "Type an NSE company name like TCS or RELIANCE: the agent pulls its financial statements, calculates the key ratios in Python, and has an LLM explain them simply.",
+    "tools": [
+     "Python",
+     "yfinance",
+     "Groq",
+     "GPT-OSS-20B",
+     "Streamlit"
+    ],
+    "kpis": [
+     [
+      "NSE",
+      "Indian listed companies"
+     ],
+     [
+      "13",
+      "financial metrics covered"
+     ],
+     [
+      "4",
+      "KPIs calculated in Python"
+     ],
+     [
+      "₹",
+      "every value in INR"
+     ]
+    ],
+    "h1": "Why I built it",
+    "dataLabel": "Data source",
+    "problem": "Annual reports are hard to read for most people. I wanted a quick way to see whether a company is growing, profitable and carrying too much debt — in simple words, without investment tips.",
+    "data": "Live company info, income statement and balance sheet from Yahoo Finance via yfinance.",
+    "charts": [
+     {
+      "type": "flow",
+      "title": "How the agent works",
+      "rows": [
+       [
+        "Company name",
+        "User types a ticker, e.g. TCS; the app adds the NSE .NS suffix",
+        0
+       ],
+       [
+        "Fetch financials",
+        "yfinance returns company info, income statement and balance sheet",
+        0
+       ],
+       [
+        "Calculate KPIs",
+        "Python computes profit margin, revenue growth, debt-to-equity and ROE",
+        1
+       ],
+       [
+        "Explain with an LLM",
+        "Groq (GPT-OSS-20B) explains the numbers in ₹, using only the data given",
+        1
+       ],
+       [
+        "Show the result",
+        "A short, plain-language analysis in Streamlit",
+        0
+       ]
+      ],
+      "cap": "The prompt forbids outside facts, news and investment advice."
+     }
+    ],
+    "h2": "How I built it",
+    "steps": [
+     "Split the app into three files: data, LLM and interface",
+     "Pulled the latest and previous year's statements with yfinance",
+     "Calculated KPIs in Python so the numbers are exact, not generated",
+     "Wrote a strict prompt: use only the given data, ₹ for money, no recommendations",
+     "Handled invalid tickers and missing statements with clear messages",
+     "Deployed on Streamlit Community Cloud"
+    ],
+    "h3": "What it can do",
+    "findings": [
+     [
+      "Cover the essentials",
+      "Revenue, growth, net and operating income, EBITDA, debt, equity, margins, D/E, ROE, P/E, market cap and price."
+     ],
+     [
+      "Keep numbers trustworthy",
+      "Maths happens in Python; the LLM only explains."
+     ],
+     [
+      "Stay in its lane",
+      "No news, comparisons or buy/sell advice."
+     ]
+    ],
+    "h4": "What I'm improving next",
+    "reco": "Compare two companies side by side, show multi-year trends as charts, and add sector benchmarks for each ratio.",
+    "links": [
+     [
+      "Try the live demo",
+      "https://quick-stock-market-analysis-agent-qdxalgekr9yzy4gy4exbby.streamlit.app/"
+     ],
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/Quick-Stock-Market-Analysis-Agent"
+     ]
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "role": "Business Analyst Intern",
+   "co": "Appreach Global (Apogeemobi)",
+   "when": "May – Oct 2026",
+   "pts": [
+    "Tracked campaign funnel KPIs across 15+ partners in weekly dashboards, cutting manual reporting time by ~30%.",
+    "Reconciled 6 monthly billing cycles, resolving ~5–8% discrepancies; drafted BRDs and UAT feedback."
+   ]
+  },
+  {
+   "role": "Data Analyst Intern",
+   "co": "Steam Pro",
+   "when": "Jun – Jul 2025",
+   "pts": [
+    "Automated a Python + Excel ETL pipeline unifying 1,300+ records for investor due diligence.",
+    "Analysed an ₹8.9 Cr+ sales pipeline and flagged ₹2.78 Cr in pending receivables."
+   ]
+  },
+  {
+   "role": "Business Analyst Intern",
+   "co": "BeyondTech",
+   "when": "Jun – Sep 2024",
+   "pts": [
+    "Drove 70% growth in student onboarding across top Delhi universities.",
+    "Automated interview matching, scheduling and notifications with Apps Script, cutting coordination effort ~40%."
+   ]
+  }
+ ],
+ "certs": [
+  {
+   "name": "Generative AI Fundamentals",
+   "by": "Google",
+   "done": true,
+   "url": "https://www.skills.google/course_templates/536/badge"
+  },
+  {
+   "name": "Certified Project Management Associate",
+   "by": "Coursera",
+   "done": true,
+   "url": "https://www.coursera.org/account/accomplishments/verify/5VVFX7X6OWCG"
+  },
+  {
+   "name": "Advanced SQL 50 – Completion Badge",
+   "by": "LeetCode",
+   "done": true,
+   "url": "https://leetcode.com/medal/?showImg=0&id=10104682&isLevel=false"
+  },
+  {
+   "name": "Building with the Claude API",
+   "by": "Anthropic Academy",
+   "done": false,
+   "url": "https://academy.claude.com/courses/building-with-the-claude-api"
+  },
+  {
+   "name": "AWS Cloud Practitioner Essentials",
+   "by": "AWS Skill Builder",
+   "done": false,
+   "url": "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7"
+  }
+ ],
+ "rotate": [
+  "SQL",
+  "Python",
+  "Power BI",
+  "BigQuery",
+  "Excel"
+ ]
+}
