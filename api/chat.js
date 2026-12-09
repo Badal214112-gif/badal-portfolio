@@ -3,7 +3,7 @@
 // Optional: GROQ_MODEL (default below). The key never reaches the browser.
 const content = require("../content.json");
 
-const MODEL = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
 
 // Compact view of content.json, so each request stays small for Groq's free-tier limits
 const proj = p => ({
@@ -55,7 +55,8 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.2,
-        max_tokens: 400,
+        max_tokens: 1200,
+        ...(MODEL.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
         messages: [{ role: "system", content: SYSTEM }, ...messages],
       }),
     });
