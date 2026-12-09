@@ -334,6 +334,20 @@
       "View on GitHub",
       "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT"
      ]
+    ],
+    "shots": [
+     {
+      "src": "img/mobile-sales-1.jpg",
+      "alt": "Power BI dashboard: yearly and quarterly sales vs last year"
+     },
+     {
+      "src": "img/mobile-sales-2.jpg",
+      "alt": "Power BI dashboard: sales by city, brand, payment method and ratings"
+     },
+     {
+      "src": "img/mobile-sales-3.jpg",
+      "alt": "Power BI dashboard: month-to-date sales trend"
+     }
     ]
    }
   },
@@ -471,6 +485,12 @@
       "View on GitHub",
       "https://github.com/Badal214112-gif/HEALTHCARE-ANALYTICS-PROJECT"
      ]
+    ],
+    "shots": [
+     {
+      "src": "img/hospital-er.jpg",
+      "alt": "Excel dashboard: patients, wait time, satisfaction, referrals and age groups"
+     }
     ]
    }
   },
@@ -613,6 +633,12 @@
       "View on GitHub",
       "https://github.com/Badal214112-gif/BLINKIT-SALES-ANALYSIS-DASHBOARD"
      ]
+    ],
+    "shots": [
+     {
+      "src": "img/blinkit.jpg",
+      "alt": "Excel dashboard: total sales, outlet size, location, type and item categories"
+     }
     ]
    }
   }
