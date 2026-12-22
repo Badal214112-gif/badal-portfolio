@@ -30,8 +30,9 @@
    PICTURE: portrait + two expanding door panels
    COLOUR and TYPE: transit green #00463c, lime-white #e6f5c8, ink #10231f, coral #ff6f59; Inter Tight + Inter
    LAYOUT: green hero, split doors, ruled stat row, timeline, certificates, contact */
-:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--ink:#10231f;--coral:#ff6f59;--bg:light-dark(#ffffff,#0c1a17);--tx:light-dark(#10231f,#e8efe9);--mut:light-dark(#4a5f59,#a9bbb5);--line:light-dark(#dfe7e3,#22342f);--card:light-dark(#f4f8f2,#13241f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--ink:#10231f;--coral:#ff6f59;--bg:#ffffff;--tx:#10231f;--mut:#4a5f59;--line:#dfe7e3;--card:#f4f8f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1a17;--tx:#e8efe9;--mut:#a9bbb5;--line:#22342f;--card:#13241f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a17;--tx:#e8efe9;--mut:#a9bbb5;--line:#22342f;--card:#13241f}:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -63,7 +64,7 @@ a{color:inherit}
 <header class="top" id="top"><div class="wrap">
 <a class="logo" href="#top">Badal<b>.</b></a>
 <nav class="nav" aria-label="Main">
-<a href="#doors">Work</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
+<a href="#doors">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
 </nav>
 </div></header>
 
@@ -180,6 +181,29 @@ a{color:inherit}
 </div></section>
 
 <style>
+.skh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.skh h2{font-size:clamp(30px,3.6vw,44px)}.skh p{margin:0;color:var(--mut)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 16px;min-height:44px;font:500 15px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--g)}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chip i{font-style:normal;opacity:.7;font-size:13px;margin-inline-start:6px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.sp{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;transition:opacity .3s,transform .3s,box-shadow .3s,border-color .3s}
+.sp small{font-size:12px;font-weight:600;color:var(--mut)}
+.sp strong{font-size:16px}
+.sp span{font-size:13px;color:var(--mut)}
+.sp:hover{transform:translateY(-3px);border-color:var(--g)}
+.sp.dim{opacity:.25;transform:scale(.98)}
+.sp.hit{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral);order:-1}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<div class="skh rv"><h2>Skills, with proof</h2><p>Pick a skill to see where I used it.</p></div>
+<div class="chips2 rv" id="chips2"></div>
+<div class="spg" id="spg"></div>
+</div></section>
+
+<style>
 #experience{background:var(--card)}
 .sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:clamp(24px,3vw,40px)}
 .tl{position:relative;display:flex;flex-direction:column;gap:20px;padding-inline-start:28px}
@@ -237,7 +261,7 @@ a{color:inherit}
 <footer class="foot"><div class="wrap"><span>© 2026 Badal</span><span>Built with HTML, CSS, GSAP</span></div></footer>
 
 <style>
-.cs{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.cs{position:fixed;inset:0;z-index:40;background:#0c1a17;background:var(--bg);isolation:isolate;overflow-y:auto;overscroll-behavior:contain}
 .cs[hidden]{display:none}
 .cbar{position:sticky;top:0;z-index:2;background:var(--g);color:#fff}
 .cbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
@@ -273,8 +297,12 @@ a{color:inherit}
 .flow li+li::before{content:"↓";position:absolute;top:-21px;left:24px;font-size:16px;color:var(--coral);font-weight:700}
 .flow strong{display:block;font-size:15px}.flow span{font-size:14px;color:var(--mut)}
 .charts .cap{margin:0 0 18px}
-.colc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;max-width:520px;margin-top:6px}
-.colc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.colc{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:236px;padding-top:36px;max-width:520px;margin-top:6px}
+.colc .cb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.colc .cb:hover em,.colc .cb.on em{background:var(--coral);filter:brightness(1.08)}
+.ctip{position:absolute;top:0;left:0;transform:translateX(-50%);background:var(--ink);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}
+.ctip.show{opacity:1}
+.rbar div{border-radius:8px;transition:background .2s}.rbar div:hover{background:var(--card)}
 .colc em{width:100%;border-radius:6px 6px 0 0;background:var(--g);display:block}
 .colc em.hi{background:var(--coral)}.colc em.lo{background:#c9b8a6}
 .colc b{font-size:11px;color:var(--mut);font-weight:600}
@@ -307,6 +335,9 @@ a{color:inherit}
 .m.b{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
 .m.u{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .m.t{color:var(--mut);font-style:italic}
+.m.rich{white-space:normal}.m.rich p{margin:0}.m.rich p+p,.m.rich p+ul,.m.rich ul+p{margin-top:6px}.m.rich ul{margin:4px 0 0;padding-inline-start:18px}.m.rich li+li{margin-top:4px}
+.cur::after{content:"▍";color:var(--coral);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.sug[hidden]{display:none}
 .sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .sug button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px}
 .cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
@@ -335,12 +366,23 @@ const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
 $("ana").innerHTML=DATA.analytics.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small>Case study →</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small>${esc(p.meta)} ↗</small></a></li>`).join("");
 
+/* skills filter */
+const allP=[...DATA.analytics.map(p=>({...p,track:"Analytics"})),...DATA.ai.map(p=>({...p,track:"AI Lab"}))];
+const order=DATA.skillOrder||[];let pick=null;
+$("chips2").innerHTML=order.map(k=>`<button class="chip" type="button" aria-pressed="false" data-s="${esc(k)}">${esc(k)}<i>${allP.filter(p=>(p.skills||[]).includes(k)).length}</i></button>`).join("");
+$("spg").innerHTML=allP.map((p,i)=>`<a class="sp" data-i="${i}" href="#${esc(p.slug)}"><small>${esc(p.track)}</small><strong>${esc(p.name)}</strong><span>${esc((p.skills||[]).join(" · "))}</span></a>`).join("");
+$("chips2").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=pick===b.dataset.s?null:b.dataset.s;
+ $("chips2").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===pick));
+ $("spg").querySelectorAll(".sp").forEach(el=>{const has=pick&&(allP[el.dataset.i].skills||[]).includes(pick);el.classList.toggle("hit",!!has);el.classList.toggle("dim",!!pick&&!has)})});
+
 /* case study view (hash routing: #slug) */
 const cs=$("cs");let lastFocus=null;
 const chartHTML=ch=>{let h=`<h3 style="font-size:19px;margin-top:4px">${esc(ch.title)}</h3>`;
  if(ch.type==="waffle"){const n=Math.round(ch.pct);h+=`<div class="waf" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div>`}
  if(ch.type==="bars"){const mx=Math.max(...ch.rows.map(r=>r[1]));h+=`<div class="rbar${ch.pairs?" pr":""}">${ch.rows.map(r=>`<div><span${r[2]?"":' style="color:var(--mut)"'}>${esc(r[0])}</span><em class="${r[2]?"hi":""}" style="width:${r[1]/mx*100}%"></em><b>${esc(r[1])}${esc(ch.unit||"")}</b></div>`).join("")}</div>`}
- if(ch.type==="cols"){const mx=Math.max(...ch.rows.map(r=>r[1])),mn=Math.min(...ch.rows.map(r=>r[1]));h+=`<div class="colc" style="grid-template-columns:repeat(${ch.rows.length},minmax(0,1fr))" role="img" aria-label="${esc(ch.title)}">${ch.rows.map(r=>`<div><b>${esc(r[1])}</b><em class="${r[1]===mx?"hi":r[1]===mn?"lo":""}" style="height:${Math.round(r[1]/mx*150)}px"></em><span>${esc(r[0])}</span></div>`).join("")}</div>`}
+ if(ch.type==="cols"){const mx=Math.max(...ch.rows.map(r=>r[1])),mn=Math.min(...ch.rows.map(r=>r[1])),av=ch.rows.reduce((a,r)=>a+r[1],0)/ch.rows.length;
+  const tipOf=r=>{const d=(r[1]/av-1)*100;return `${r[0]}${ch.tipLabel||""}: ${ch.pre||""}${r[1]}${ch.unit||""} · ${d>=0?"+":""}${d.toFixed(1)}% vs avg${r[1]===mx?" · highest":r[1]===mn?" · lowest":""}`};
+  h+=`<div class="colc" style="grid-template-columns:repeat(${ch.rows.length},minmax(0,1fr))"><div class="ctip" role="status"></div>${ch.rows.map(r=>`<button type="button" class="cb" data-tip="${esc(tipOf(r))}" aria-label="${esc(tipOf(r))}"><b>${esc(r[1])}</b><em class="${r[1]===mx?"hi":r[1]===mn?"lo":""}" style="height:${Math.round(r[1]/mx*150)}px"></em><span>${esc(ch.rows.length>8?String(r[0]).slice(0,1):r[0])}</span></button>`).join("")}</div><p class="cap" style="margin:6px 0 0">Tap or hover a column for details.</p>`}
  if(ch.type==="flow"){h+=`<ol class="flow">${ch.rows.map(r=>`<li class="${r[2]?"hi":""}"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></li>`).join("")}</ol>`}
  return h+`<p class="cap">${esc(ch.cap||"")}</p>`};
 const caseHTML=(p)=>{const c=p.cs;return `
@@ -366,15 +408,29 @@ const route=()=>{const slug=location.hash.slice(1);const p=[...DATA.analytics,..
 /* ---- AI chat (calls /api/chat on the deployed site) ---- */
 const fab=$("fab"),chat=$("chat"),msgs=$("msgs"),cq=$("cq");const hist=[];let busy=false;
 const add=(t,c)=>{const d=document.createElement("div");d.className="m "+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+/* safe mini-markdown: escape first, then **bold** and "- " bullets */
+const md=t=>{const L=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*\*/g,"").replace(/^#+\s*/gm,"").split("\n");let h="",inL=false;
+ for(const l of L){if(/^\s*([-*•]|\d+\.)\s+/.test(l)){if(!inL){h+="<ul>";inL=true}h+="<li>"+l.replace(/^\s*([-*•]|\d+\.)\s+/,"")+"</li>"}else{if(inL){h+="</ul>";inL=false}if(l.trim())h+="<p>"+l+"</p>"}}
+ return h+(inL?"</ul>":"")};
+const typeOut=(el,text)=>new Promise(res=>{el.classList.add("rich","cur");const w=text.split(/(\s+)/);let i=0;
+ const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const step=()=>{i+=fast?w.length:3;el.innerHTML=md(w.slice(0,i).join(""));msgs.scrollTop=msgs.scrollHeight;if(i<w.length)setTimeout(step,30);else{el.classList.remove("cur");res()}};step()});
 const openChat=o=>{chat.hidden=!o;fab.setAttribute("aria-expanded",o);if(o)cq.focus()};
 fab.addEventListener("click",()=>openChat(chat.hidden));$("chx").addEventListener("click",()=>openChat(false));
 const ask=async q=>{q=q.trim();if(!q||busy)return;busy=true;$("sug").hidden=true;add(q,"u");hist.push({role:"user",content:q});cq.value="";const t=add("Thinking…","b t");
  try{const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})});
-  if(!r.ok)throw 0;const j=await r.json();t.className="m b";t.textContent=j.reply||"Sorry, I couldn't answer that.";hist.push({role:"assistant",content:t.textContent})}
+  if(!r.ok)throw 0;const j=await r.json();const reply=j.reply||"Sorry, I couldn't answer that.";t.className="m b";hist.push({role:"assistant",content:reply});await typeOut(t,reply)}
  catch{t.className="m b";t.textContent="The assistant is not reachable right now. You can email Badal at "+DATA.profile.email+".";hist.pop()}
  busy=false;msgs.scrollTop=msgs.scrollHeight};
 $("cf").addEventListener("submit",e=>{e.preventDefault();ask(cq.value)});
 $("sug").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
+/* column-chart tooltips: hover on laptop, tap on phone */
+const showTip=b=>{const c=b.closest(".colc"),t=c.querySelector(".ctip");c.querySelectorAll(".cb").forEach(x=>x.classList.toggle("on",x===b));t.textContent=b.dataset.tip;
+ const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect(),half=t.offsetWidth/2;let x=r.left-cr.left+r.width/2;x=Math.max(half,Math.min(cr.width-half,x));t.style.left=x+"px";t.classList.add("show")};
+cs.addEventListener("click",e=>{const b=e.target.closest(".cb");if(b)showTip(b)});
+cs.addEventListener("mouseover",e=>{const b=e.target.closest(".cb");if(b)showTip(b)});
+cs.addEventListener("focusin",e=>{const b=e.target.closest(".cb");if(b)showTip(b)});
+cs.addEventListener("mouseout",e=>{const c=e.target.closest(".colc");if(c&&!c.contains(e.relatedTarget)){c.querySelector(".ctip").classList.remove("show");c.querySelectorAll(".cb").forEach(x=>x.classList.remove("on"))}});
 addEventListener("hashchange",route);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!cs.hidden)location.hash="doors"});
 route();
