@@ -63,7 +63,8 @@
      "Google BigQuery",
      "CTEs",
      "Window functions",
-     "Looker Studio"
+     "Looker Studio",
+     "Google Sheets"
     ],
     "kpis": [
      [
@@ -307,24 +308,28 @@
      {
       "type": "views",
       "title": "Fraud on the India map",
-      "claim": "Mumbai had 1,104 transactions and 39 fraud cases, the most of any city on the map.",
+      "claim": "Ahmedabad had the most fraud cases of any city: 42, just ahead of Mumbai with 39.",
       "img": "img/upi-map.jpg",
       "alt": "Looker Studio map of UPI transactions and fraud cases across Indian cities",
       "th": [
-       "Mumbai",
+       "Ahmedabad",
        "Value"
       ],
       "rows": [
        [
         "Transactions",
-        "1,104"
+        "832"
        ],
        [
         "Fraud cases",
-        39
+        42
        ],
        [
         "Fraud rate",
+        "5.0%"
+       ],
+       [
+        "Mumbai fraud rate",
         "3.5%"
        ],
        [
@@ -332,7 +337,7 @@
         "3.82%"
        ]
       ],
-      "cap": "Bigger, darker circles mean more fraud cases. Mumbai's fraud rate (3.5%) is close to the all-India 3.82%, so its high count comes from high payment volume, not higher risk."
+      "cap": "Bigger, darker circles mean more fraud cases. Mumbai's 39 cases come from high payment volume (1,104 transactions) at a rate below the all-India 3.82%. Ahmedabad has fewer payments but a higher rate, 5.0%."
      }
     ],
     "shots": [
