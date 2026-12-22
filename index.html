@@ -54,17 +54,17 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;transition:box-shadow .3s}
 .top.sh{box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
-.logo{font:800 22px 'Inter Tight',sans-serif;text-decoration:none}
-.logo b{color:var(--coral)}
+.logo{flex:none;display:inline-flex;align-items:center;gap:9px;font:800 22px 'Inter Tight',sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px;flex:none;margin-top:-3px}
 .nav{display:flex;flex-wrap:wrap;gap:4px}
 .nav a{color:var(--lime);text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}
 .nav a:hover{background:rgba(255,255,255,.08)}
-@media(max-width:600px){.top .wrap{flex-wrap:nowrap;min-height:58px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.nav::-webkit-scrollbar{display:none}.nav a{padding:10px 9px;font-size:14px;white-space:nowrap;flex:none}}
+@media(max-width:600px){.top .wrap{flex-wrap:nowrap;min-height:58px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px}.nav::-webkit-scrollbar{display:none}.nav a{padding:10px 9px;font-size:14px;white-space:nowrap;flex:none}}
 </style>
 <header class="top" id="top"><div class="wrap">
-<a class="logo" href="#top">Badal<b>.</b></a>
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 28V17a4 4 0 0 1 8 0v11ZM11 28V10a5 5 0 0 1 10 0v18ZM23 28V15a4 4 0 0 1 8 0v13Z"/></svg>Badal</a>
 <nav class="nav" aria-label="Main">
-<a href="#doors">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
+<a href="#doors">Work</a><a href="#skills">Projects</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
 </nav>
 </div></header>
 
@@ -94,17 +94,17 @@ a{color:inherit}
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
 <div>
-<span class="pill"><i></i>Open to Analytics &amp; Tech roles · New Delhi</span>
+<span class="pill"><i></i>Open to analytics and tech roles · New Delhi</span>
 <h1 id="h1" class="split">I turn messy business data into <em>decisions.</em></h1>
-<p class="lead">Hi, I'm Badal — DTU graduate with three analyst internships. I work in <span class="rot" id="rot">SQL</span> by day, and build AI tools in my lab on the side.</p>
+<p class="lead">I'm Badal, a DTU graduate. In three analyst internships I built KPI dashboards and SQL pipelines that teams used every week.<span id="rot" hidden></span></p>
 <div class="cta">
-<a class="btn b1" href="#doors">Explore my work ↓</a>
+<a class="btn b1" href="#doors">See case studies</a>
 <a class="btn b2" href="Badal-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
 </div>
 </div>
 <div class="ph">
 <img src="badal.jpg" alt="Portrait of Badal in a suit and glasses" width="900" height="699">
-<div class="tag"><b>B.Tech, DTU '26</b>Chemical Eng. · Minor in CS</div>
+<div class="tag"><b>B.Tech, DTU 2026</b>Chemical Engineering, minor in CS</div>
 </div>
 </div>
 </section>
@@ -122,11 +122,27 @@ a{color:inherit}
 @media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.st{border:0;padding-inline:0}}
 </style>
 <section class="stats" aria-label="Highlights"><div class="wrap">
-<div class="st rv"><b><span class="u">₹</span><span class="cnt" data-to="76.9" data-dec="1">0</span><span class="u">Cr</span></b><span>sales data analysed</span></div>
-<div class="st rv"><b><span class="cnt" data-to="20">0</span><span class="u">K</span></b><span>UPI transactions audited</span></div>
-<div class="st rv"><b><span class="cnt" data-to="3">0</span></b><span>analyst internships</span></div>
-<div class="st rv"><b><span class="u">~</span><span class="cnt" data-to="30">0</span><span class="u">%</span></b><span>reporting time cut</span></div>
+<div class="st rv"><b><span class="cnt" data-to="100">0</span><span class="u">K+</span></b><span>rows of data analysed</span></div>
+<div class="st rv"><b><span class="u">₹</span><span class="cnt" data-to="87">0</span><span class="u">Cr+</span></b><span>in sales and payments analysed</span></div>
+<div class="st rv"><b><span class="cnt" data-to="12">0</span><span class="u">months</span></b><span>of hands-on analyst work</span></div>
+<div class="st rv"><b><span class="u">~</span><span class="cnt" data-to="30">0</span><span class="u">%</span></b><span>less manual reporting with my dashboards</span></div>
 </div></section>
+
+<style>
+.ad .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.adh{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:22px}
+.adh h2{font-size:clamp(30px,3.6vw,44px)}.adh p{margin:8px 0 0;color:var(--mut);max-width:560px}
+.pane{border:1px solid var(--line);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:12px}
+.pane.rw{background:var(--card);border-radius:20px 0 0 20px;border-right:0}
+.pane.dc{border-radius:0 20px 20px 0;border-left:3px solid var(--coral)}
+.pane h3{font-size:19px}.pane .nt2{font-size:13px;color:var(--mut);margin:0}
+.rawt{overflow-x:auto}.rawt table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.rawt th,.rawt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rawt th{color:var(--mut);font-weight:600}.rawt th:first-child,.rawt td:first-child{text-align:left}
+.rawt .odd{color:#c2410c;font-weight:700}
+@media(max-width:820px){.ad .wrap{grid-template-columns:1fr}.pane.rw{border-radius:20px 20px 0 0;border-right:1px solid var(--line);border-bottom:0}.pane.dc{border-radius:0 0 20px 20px;border-left:1px solid var(--line);border-top:3px solid var(--coral)}}
+</style>
+
 
 <style>
 .dhead{text-align:center;max-width:680px;margin:0 auto clamp(28px,4vw,48px)}
@@ -158,24 +174,24 @@ a{color:inherit}
 </style>
 <section class="band" id="doors"><div class="wrap">
 <div class="dhead rv">
-<h2>Two sides of how I work with data.</h2>
-<p>Pick the one you're hiring for.</p>
+<h2>Analytics I can do from day one. AI I'm building now.</h2>
+<p>Choose the side you're hiring for. Every project opens into a full case study.</p>
 </div>
 <div class="doors">
 <article class="door d1 rv" aria-labelledby="d1h">
-<span class="k">Door 1 · Ready to hire</span>
+<span class="k">Analytics projects</span>
 <h3 id="d1h">Analytics</h3>
-<p class="s">KPI dashboards, SQL pipelines, ETL and hypothesis testing — across three internships and four projects.</p>
+<p class="s">Dashboards, SQL pipelines and hypothesis tests from three internships and four projects.</p>
 <ul class="pl" id="ana"></ul>
 <div class="chips"><span>SQL</span><span>Python</span><span>Power BI</span><span>BigQuery</span><span>Looker Studio</span><span>Excel</span></div>
 </article>
 <article class="door d2 rv" aria-labelledby="d2h">
 <div class="glow" aria-hidden="true"></div>
-<span class="k">Door 2 · Learning in public</span>
+<span class="k">AI projects I'm still building</span>
 <h3 id="d2h">AI Builder Lab</h3>
-<p class="s">What I'm building with LLMs, RAG and agents — with an honest status on each.</p>
+<p class="s">Apps I've built with LLMs, RAG and agents. Each one is live for you to try.</p>
 <ul class="pl" id="ai"></ul>
-<div class="chips"><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>Groq</span><span>Streamlit</span><span>Agentic AI · learning</span></div>
+<div class="chips"><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>Groq</span><span>Streamlit</span><span>Learning: agentic AI</span></div>
 </article>
 </div>
 </div></section>
@@ -188,7 +204,26 @@ a{color:inherit}
 .chip:hover{border-color:var(--g)}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .chip i{font-style:normal;opacity:.7;font-size:13px;margin-inline-start:6px}
-.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx>li{border-bottom:1px solid var(--line);transition:opacity .3s}
+.idx>li.dim{opacity:.22}
+.ih{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;width:100%;padding:clamp(14px,1.8vw,22px) 0;cursor:pointer}
+.ih:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.ih small{display:block;font:600 13px Inter,sans-serif;color:var(--mut);margin-bottom:4px}
+.ih strong{font:700 clamp(26px,4vw,50px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;transition:color .2s}
+.ih>span:last-child{font-size:clamp(14px,1.3vw,17px);color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.ih:hover strong,.ih[aria-expanded=true] strong{color:var(--g)}
+:root[data-theme=dark] .ih:hover strong{color:var(--lime)}
+.idx>li.hit .ih>span:last-child,.ih[aria-expanded=true]>span:last-child{color:var(--coral);font-weight:600}
+.io{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:0 0 28px}
+.io[hidden]{display:none}
+.ik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:4px 0 16px}
+.ik b{display:block;font:800 clamp(22px,2.2vw,30px)/1.05 'Inter Tight',sans-serif;color:var(--coral)}
+.ik span{font-size:13px;color:var(--mut)}
+.io p{margin:0 0 10px;color:var(--mut);max-width:58ch}
+.io .tl2{font-size:14px;color:var(--tx);margin-bottom:16px}
+.io img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:700px){.ih{grid-template-columns:1fr;gap:6px}.ih>span:last-child{text-align:left}.io{grid-template-columns:1fr}}
 .sp{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;transition:opacity .3s,transform .3s,box-shadow .3s,border-color .3s}
 .sp small{font-size:12px;font-weight:600;color:var(--mut)}
 .sp strong{font-size:16px}
@@ -198,9 +233,9 @@ a{color:inherit}
 .sp.hit{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral);order:-1}
 </style>
 <section class="band" id="skills"><div class="wrap">
-<div class="skh rv"><h2>Skills, with proof</h2><p>Pick a skill to see where I used it.</p></div>
+<div class="skh rv"><h2>All projects</h2><p>Choose a skill to see where I used it. Choose a project to see its result.</p></div>
 <div class="chips2 rv" id="chips2"></div>
-<div class="spg" id="spg"></div>
+<ul class="idx" id="spg"></ul>
 </div></section>
 
 <style>
@@ -217,9 +252,23 @@ a{color:inherit}
 .job ul{margin:0;padding-inline-start:18px;color:var(--mut)}
 .job li+li{margin-top:6px}
 </style>
+<style>
+.jm{margin-top:14px;background:var(--g);color:#fff;border:0;border-radius:10px;min-height:44px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.jm:hover{transform:translateY(-2px)}
+.jd{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--tx);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.jd::backdrop{background:rgba(12,26,23,.6)}
+.jdh{position:sticky;top:0;z-index:1;background:var(--g);color:#fff;padding:22px 24px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.jdh span{color:var(--lime);font-size:14px;font-weight:600}.jdh h2{font-size:clamp(24px,3vw,32px);margin:6px 0 4px}.jdh p{margin:0;color:#d6e6dd}
+.jdb{padding:22px 24px 28px}.jdb h3{font-size:20px;margin:26px 0 12px}
+.ab{margin:0;color:var(--mut)}
+.jk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px;padding-block:16px;border-block:1px solid var(--line)}
+.jk b{display:block;font:800 26px/1.1 'Inter Tight',sans-serif;color:var(--coral)}.jk span{font-size:13px;color:var(--mut)}
+.jdb .find div{color:var(--mut)}
+.jt{display:flex;flex-wrap:wrap;gap:8px}.jt span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+</style>
 <section class="band sec" id="experience"><div class="wrap">
 <h2 class="rv">Experience</h2>
-<div class="tl" id="tl"><div class="bar" id="bar"></div></div>
+<div class="tl" id="tl"><div class="bar" id="bar"></div></div><dialog class="jd" id="jd" aria-labelledby="jdt"></dialog>
 </div></section>
 
 <style>
@@ -245,20 +294,22 @@ a{color:inherit}
 .links a,.links button{background:rgba(230,245,200,.12);color:#fff}
 .links .b1{background:var(--lime);color:var(--g)}
 .foot{background:var(--g);color:#a8c7bb;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
-.foot .wrap{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.flogo{display:inline-flex;align-items:center;gap:8px;color:#fff;font:700 17px 'Inter Tight',sans-serif}
+.flogo svg{width:19px;height:19px;flex:none;transform:translateY(-2px)}
+.foot .wrap{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 </style>
 <section class="band ct" id="contact"><div class="wrap">
 <div>
-<h2 class="rv">Let's talk about your data problem.</h2>
-<p class="rv">Badalkukreja2002@gmail.com · New Delhi</p>
+<h2 class="rv">Hiring an analyst? Let's talk.</h2>
+<p class="rv">Badalkukreja2002@gmail.com · New Delhi or remote</p>
 </div>
 <div class="links rv">
 <button class="btn b1" id="copy" type="button">Copy email</button>
-<a class="btn" href="https://www.linkedin.com/in/badal-b7b136261/" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn" href="https://github.com/Badal214112-gif" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/badal-b7b136261/" target="_blank" rel="noopener">Message on LinkedIn</a>
+<a class="btn" href="https://github.com/Badal214112-gif" target="_blank" rel="noopener">See code on GitHub</a>
 </div>
 </div></section>
-<footer class="foot"><div class="wrap"><span>© 2026 Badal</span><span>Built with HTML, CSS, GSAP</span></div></footer>
+<footer class="foot"><div class="wrap"><span style="display:inline-flex;gap:10px;align-items:center"><a class="flogo" href="#top" style="text-decoration:none"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 28V17a4 4 0 0 1 8 0v11ZM11 28V10a5 5 0 0 1 10 0v18ZM23 28V15a4 4 0 0 1 8 0v13Z"/></svg>Badal</a><span>© 2026</span></span><span>Built with HTML, CSS, GSAP</span></div></footer>
 
 <style>
 .cs{position:fixed;inset:0;z-index:40;background:#0c1a17;background:var(--bg);isolation:isolate;overflow-y:auto;overscroll-behavior:contain}
@@ -288,8 +339,69 @@ a{color:inherit}
 .waf i.f{background:var(--coral)}
 .cap{font-size:13px;color:var(--mut)}
 .rbar{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-width:460px}
-.rbar.pr div:nth-child(2n){margin-bottom:10px}
+.rbar.pr div.pe{margin-bottom:10px}
 .charts{display:flex;flex-direction:column;gap:10px}
+.deep{padding-top:0}.dh{font-size:clamp(26px,3vw,36px)}.dp{color:var(--mut);margin:8px 0 22px}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fc{margin:0;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px);min-width:0}
+.fc.wide{grid-column:1/-1}
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 16px}.pr2 figure{margin:0}.pr2 img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.pr2 figcaption{font-weight:600;font-size:14px;margin-top:6px}
+.fc .rawt table{font-size:15px}@media(max-width:700px){.pr2{grid-template-columns:1fr}}
+.zim{display:block;margin:10px 0 4px}.zim img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.fc.wide .zim{max-width:760px}
+.sm{margin:12px 0 0;display:grid;gap:4px}.sm dt{font-weight:600;font-size:14px;color:var(--tx);margin-top:6px}.sm dd{margin:0;color:var(--mut);font-size:15px}
+.aft{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:10px}
+.pane{border:1px solid var(--line);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:10px}
+.pane.rw{background:var(--card);border-radius:16px 0 0 16px;border-right:0}
+.pane.dc{border-radius:0 16px 16px 0;border-left:3px solid var(--coral)}
+.pane h3{font-size:17px}.pane .nt2{font-size:13px;color:var(--mut);margin:0}
+.rawt{overflow-x:auto}.rawt table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.rawt th,.rawt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rawt th{color:var(--mut);font-weight:600}.rawt th:first-child,.rawt td:first-child{text-align:left}
+.rawt .odd{color:#c2410c;font-weight:700}
+.vw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:10px}
+.vw img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.vw table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+.vw th,.vw td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.vw th{font-size:13px;color:var(--mut)}
+.vw td+td,.vw th+th{text-align:right}
+.rng{position:relative;height:120px;margin:18px 8px 6px}
+.rl{position:absolute;left:0;right:0;top:40px;height:1px;background:var(--mut)}
+.rl i{position:absolute;top:0;width:1px;background:var(--mut)}
+.rl em{position:absolute;top:18px;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mut)}
+.rl .span{position:absolute;top:-10px;height:10px;background:var(--g);opacity:.25;border-radius:3px}
+.mk{position:absolute;top:0;transform:translateX(-50%);font-size:12px;color:var(--mut);text-align:center;white-space:nowrap;line-height:1.2}
+.mk b{display:block;font:800 18px 'Inter Tight',sans-serif;color:var(--tx)}
+.mk.av b{color:var(--coral)}
+.mk{top:66px}.mk::before{content:"";position:absolute;left:50%;top:-26px;height:22px;border-left:2px solid var(--g)}.mk.av::before{border-color:var(--coral)}
+@media(max-width:820px){.dg,.aft,.vw{grid-template-columns:1fr}.pane.rw{border-radius:16px 16px 0 0;border-right:1px solid var(--line);border-bottom:0}.pane.dc{border-radius:0 0 16px 16px;border-left:1px solid var(--line);border-top:3px solid var(--coral)}}
+.claim{font:700 clamp(19px,1.8vw,23px)/1.25 'Inter Tight',sans-serif;color:var(--tx);margin:2px 0 4px}
+.ctitle{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.rbar em{background:#a9bcb5}.rbar em.l1{background:var(--g)}.rbar em.l2{background:var(--coral)}
+:root[data-theme=dark] .rbar em.l1{background:var(--lime)}
+.rbar p.nt{margin:-2px 0 8px 10em;padding-left:10px;border-left:2px solid var(--coral);font-size:13px;color:var(--tx)}
+.rbar span.m0{color:var(--mut)}
+.meter{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 6px;max-width:520px}
+.meter i{display:block;background:#a9bcb5}.meter i.hi{background:var(--coral)}
+.mlab{display:flex;gap:2px;max-width:520px;font-size:12px;color:var(--mut);line-height:1.3;font-variant-numeric:tabular-nums}
+.mlab span{text-align:center}.mlab b{display:block;color:var(--tx)}
+.brk{max-width:520px;display:flex;justify-content:flex-end;margin-top:8px}
+.brk span{border-top:2px solid var(--coral);padding-top:4px;font-size:13px;font-weight:600;color:var(--coral);text-align:center}
+.colc .avg{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);opacity:.7;pointer-events:none}
+.colc .avg span{position:absolute;right:0;top:-20px;font-size:11px;font-weight:600;color:var(--mut);background:var(--bg);padding:0 4px}
+details.nums{margin:2px 0 14px;font-size:14px}
+details.nums summary{cursor:pointer;color:var(--g);font-weight:600;min-height:40px;display:flex;align-items:center}
+:root[data-theme=dark] details.nums summary{color:var(--lime)}
+details.nums table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+details.nums td,details.nums th{padding:5px 14px 5px 0;border-bottom:1px solid var(--line);text-align:left}
+details.nums td+td,details.nums th+th{text-align:right}
+.cmp{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .top2{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--coral);transform:translateX(-50%)}
+.cmpr{width:100%;margin:12px 0 4px;accent-color:var(--coral);min-height:32px}
+.crop2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.crop2 .zm{aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line);background-repeat:no-repeat}
+@media(max-width:760px){.crop2{grid-template-columns:1fr}.rbar p.nt{margin-left:0}}
 .shots{padding-top:0}.shots h3{font-size:24px;margin-bottom:16px}.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.sg a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--mut);font-size:14px}.sg img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;transition:transform .25s}.sg a:hover img{transform:scale(1.015)}
 .flow{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:22px;max-width:480px}
 .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
@@ -347,9 +459,9 @@ a{color:inherit}
 </style>
 <button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="chat"><i></i><span>Ask my AI assistant</span><b aria-hidden="true">✦</b></button>
 <section class="chat" id="chat" hidden aria-label="Ask Badal's AI assistant">
-<div class="chd"><div><b>Ask Badal's AI</b><small>Answers from my resume and projects</small></div><button class="chx" id="chx" type="button" aria-label="Close chat">×</button></div>
-<div class="msgs" id="msgs" aria-live="polite"><div class="m b">Hi! I'm Badal's AI assistant. Ask me about his projects, skills or experience.</div></div>
-<div class="sug" id="sug"><button type="button">What analytics projects has he done?</button><button type="button">What is he learning in AI?</button><button type="button">Tell me about his internships</button></div>
+<div class="chd"><div><b>Ask Badal's AI</b><small>Answers come from my resume and projects</small></div><button class="chx" id="chx" type="button" aria-label="Close chat">×</button></div>
+<div class="msgs" id="msgs" aria-live="polite"><div class="m b">Ask about Badal's projects, skills or internships. I answer from his resume and project notes.</div></div>
+<div class="sug" id="sug"><button type="button">Which analytics projects has he done?</button><button type="button">What is he learning in AI?</button><button type="button">What did he do in his internships?</button></div>
 <form class="cf" id="cf"><label for="cq" class="sr" style="position:absolute;left:-9999px">Your question</label><input id="cq" maxlength="500" autocomplete="off" placeholder="Ask anything about Badal…"><button type="submit">Send</button></form>
 </section>
 
@@ -364,36 +476,52 @@ fetch("content.json").then(r=>r.json()).then(DATA=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
-$("ana").innerHTML=DATA.analytics.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small>Case study →</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small>${esc(p.meta)} ↗</small></a></li>`).join("");
+$("ana").innerHTML=DATA.analytics.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small>Read case study</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small>${esc(p.meta)} ↗</small></a></li>`).join("");
 
 /* skills filter */
 const allP=[...DATA.analytics.map(p=>({...p,track:"Analytics"})),...DATA.ai.map(p=>({...p,track:"AI Lab"}))];
 const order=DATA.skillOrder||[];let pick=null;
 $("chips2").innerHTML=order.map(k=>`<button class="chip" type="button" aria-pressed="false" data-s="${esc(k)}">${esc(k)}<i>${allP.filter(p=>(p.skills||[]).includes(k)).length}</i></button>`).join("");
-$("spg").innerHTML=allP.map((p,i)=>`<a class="sp" data-i="${i}" href="#${esc(p.slug)}"><small>${esc(p.track)}</small><strong>${esc(p.name)}</strong><span>${esc((p.skills||[]).join(" · "))}</span></a>`).join("");
+$("spg").innerHTML=allP.map((p,i)=>{const c=p.cs||{},img=(c.shots||[])[c.reveal?1:0];return `<li data-i="${i}"><button class="ih" type="button" aria-expanded="false" aria-controls="io${i}"><span><small>${esc(p.track)}</small><strong>${esc(p.name)}</strong></span><span>${esc(p.key||"")}</span></button><div class="io" id="io${i}" hidden><div><p>${esc(c.summary||"")}</p>${c.kpis?`<div class="ik">${c.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>`:""}<p class="tl2"><strong>Skills:</strong> ${esc((p.skills||[]).join(" · "))}</p><a class="btn" style="background:var(--g);color:#fff" href="#${esc(p.slug)}">Read case study</a></div>${img?`<img src="${esc(img.src)}" alt="${esc(img.alt)}" loading="lazy">`:""}</div></li>`}).join("");
+$("spg").addEventListener("click",e=>{const b=e.target.closest(".ih");if(!b)return;const open=b.getAttribute("aria-expanded")==="true";
+ $("spg").querySelectorAll(".ih[aria-expanded=true]").forEach(x=>{x.setAttribute("aria-expanded","false");$(x.getAttribute("aria-controls")).hidden=true});
+ if(!open){b.setAttribute("aria-expanded","true");$(b.getAttribute("aria-controls")).hidden=false}});
 $("chips2").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=pick===b.dataset.s?null:b.dataset.s;
  $("chips2").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===pick));
- $("spg").querySelectorAll(".sp").forEach(el=>{const has=pick&&(allP[el.dataset.i].skills||[]).includes(pick);el.classList.toggle("hit",!!has);el.classList.toggle("dim",!!pick&&!has)})});
+ $("spg").querySelectorAll(":scope>li").forEach(el=>{const has=pick&&(allP[el.dataset.i].skills||[]).includes(pick);el.classList.toggle("hit",!!has);el.classList.toggle("dim",!!pick&&!has)})});
 
 /* case study view (hash routing: #slug) */
 const cs=$("cs");let lastFocus=null;
-const chartHTML=ch=>{let h=`<h3 style="font-size:19px;margin-top:4px">${esc(ch.title)}</h3>`;
- if(ch.type==="waffle"){const n=Math.round(ch.pct);h+=`<div class="waf" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div>`}
- if(ch.type==="bars"){const mx=Math.max(...ch.rows.map(r=>r[1]));h+=`<div class="rbar${ch.pairs?" pr":""}">${ch.rows.map(r=>`<div><span${r[2]?"":' style="color:var(--mut)"'}>${esc(r[0])}</span><em class="${r[2]?"hi":""}" style="width:${r[1]/mx*100}%"></em><b>${esc(r[1])}${esc(ch.unit||"")}</b></div>`).join("")}</div>`}
- if(ch.type==="cols"){const mx=Math.max(...ch.rows.map(r=>r[1])),mn=Math.min(...ch.rows.map(r=>r[1])),av=ch.rows.reduce((a,r)=>a+r[1],0)/ch.rows.length;
-  const tipOf=r=>{const d=(r[1]/av-1)*100;return `${r[0]}${ch.tipLabel||""}: ${ch.pre||""}${r[1]}${ch.unit||""} · ${d>=0?"+":""}${d.toFixed(1)}% vs avg${r[1]===mx?" · highest":r[1]===mn?" · lowest":""}`};
-  h+=`<div class="colc" style="grid-template-columns:repeat(${ch.rows.length},minmax(0,1fr))"><div class="ctip" role="status"></div>${ch.rows.map(r=>`<button type="button" class="cb" data-tip="${esc(tipOf(r))}" aria-label="${esc(tipOf(r))}"><b>${esc(r[1])}</b><em class="${r[1]===mx?"hi":r[1]===mn?"lo":""}" style="height:${Math.round(r[1]/mx*150)}px"></em><span>${esc(ch.rows.length>8?String(r[0]).slice(0,1):r[0])}</span></button>`).join("")}</div><p class="cap" style="margin:6px 0 0">Tap or hover a column for details.</p>`}
+const numsHTML=ch=>`<details class="nums"><summary>Show the numbers</summary><table><thead><tr><th>${esc(ch.title)}</th><th>Value</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(ch.pre||"")}${esc(r[1])}${esc(ch.unit||"")}</td></tr>`).join("")}</tbody></table></details>`;
+const chartHTML=ch=>{let h=ch.claim?`<p class="claim">${esc(ch.claim)}</p><p class="ctitle">${esc(ch.title)}</p>`:`<h3 style="font-size:19px;margin-top:4px">${esc(ch.title)}</h3>`;
+ if(ch.type==="waffle"){const n=Math.floor(ch.pct),fr=Math.round((ch.pct-n)*100);h+=`<div class="waf" role="img" aria-label="${esc(ch.pct)}% of transactions were fraud">${Array.from({length:100},(_,i)=>`<i class="${i<n?"f":""}"${i===n&&fr?` style="background:linear-gradient(to top,var(--coral) ${fr}%,var(--line) ${fr}%)"`:""}></i>`).join("")}</div>`}
+ if(ch.type==="bars"){const mx=Math.max(...ch.rows.map(r=>r[1]));h+=`<div class="rbar${ch.pairs?" pr":""}">${ch.rows.map((r,i)=>`<div${ch.pairs&&i%2?' class="pe"':""}><span class="m${r[2]}">${esc(r[0])}</span><em class="l${r[2]}" style="width:${r[1]/mx*100}%"></em><b>${esc(ch.pre||"")}${esc(ch.dec?r[1].toFixed(ch.dec):r[1])}${esc(ch.unit||"")}</b></div>${ch.note&&ch.note[0]===i?`<p class="nt">${esc(ch.note[1])}</p>`:""}`).join("")}</div>`+numsHTML(ch)}
+ if(ch.type==="meter"){const tot=ch.rows.reduce((a,r)=>a+r[1],0),hi=ch.rows.filter(r=>r[2]).reduce((a,r)=>a+r[1],0);
+  h+=`<div class="meter" role="img" aria-label="${esc(ch.claim||ch.title)}">${ch.rows.map(r=>`<i class="${r[2]?"hi":""}" style="width:${r[1]/tot*100}%"></i>`).join("")}</div><div class="mlab" aria-hidden="true">${ch.rows.map(r=>`<span style="width:${r[1]/tot*100}%">${esc(r[0])}<b>${esc(r[1])}${esc(ch.unit||"")}</b></span>`).join("")}</div><div class="brk" aria-hidden="true" style="justify-content:${ch.brk?"flex-start":"flex-end"}"><span style="width:${hi/tot*100}%">${esc(ch.brk||"Over 30 min")}: ${hi.toFixed(1)}%</span></div>`+numsHTML(ch)}
+ if(ch.type==="cols"){const mx=ch.max||Math.max(...ch.rows.map(r=>r[1])),hi=Math.max(...ch.rows.map(r=>r[1])),mn=Math.min(...ch.rows.map(r=>r[1])),av=ch.rows.reduce((a,r)=>a+r[1],0)/ch.rows.length;
+  const tipOf=r=>{const d=(r[1]/av-1)*100;return `${r[0]}${ch.tipLabel||""}: ${ch.pre||""}${r[1]}${ch.unit||""} · ${d>=0?"+":""}${d.toFixed(1)}% vs avg${r[1]===hi?" · highest":r[1]===mn?" · lowest":""}`};
+  const mark=!ch.max;
+  h+=`<div class="colc" style="grid-template-columns:repeat(${ch.rows.length},minmax(0,1fr))"><div class="ctip" role="status"></div>${ch.max?`<div class="avg" style="bottom:173px"><span>${ch.max}${ch.unit||""} = best score</span></div>`:""}${ch.avgLine?`<div class="avg" style="bottom:${23+Math.round(av/mx*150)}px"><span>avg ${ch.pre||""}${av.toFixed(2)}${ch.unit||""}</span></div>`:""}${ch.rows.map(r=>`<button type="button" class="cb" data-tip="${esc(tipOf(r))}" aria-label="${esc(tipOf(r))}"><b>${esc(r[1])}</b><em class="${mark&&r[1]===hi?"hi":mark&&r[1]===mn?"lo":""}" style="height:${Math.round(r[1]/mx*150)}px"></em><span>${esc(ch.rows.length>8?String(r[0]).slice(0,1):r[0])}</span></button>`).join("")}</div><p class="cap" style="margin:6px 0 0">Tap or hover a column for details.</p>`+numsHTML(ch)}
+ if(ch.type==="range"){const P=v=>(v-ch.min)/(ch.max-ch.min)*100;let t="";for(let v=ch.min;v<=ch.max;v++)t+=`<i style="left:${P(v)}%;height:${v%10===0?14:v%5===0?10:6}px"></i>`;
+  h+=`<div class="rng" role="img" aria-label="${esc(ch.claim||ch.title)}"><div class="rl"><span class="span" style="left:${P(ch.marks[0][0])}%;width:${P(ch.marks[ch.marks.length-1][0])-P(ch.marks[0][0])}%"></span>${t}${[0,10,20,30].filter(v=>v<=ch.max&&ch.marks.every(m=>Math.abs(m[0]-v)>2)).map(v=>`<em style="left:${P(v)}%">${v}</em>`).join("")}</div>${ch.marks.map((m,i)=>`<div class="mk${i===1?" av":""}" style="left:${P(m[0])}%"><b>${m[0]}</b>${esc(m[1])}</div>`).join("")}</div>`}
+ if(ch.type==="pair"){h+=`<div class="pr2">${ch.imgs.map(i=>`<figure><a href="${esc(i[0])}" target="_blank" rel="noopener"><img src="${esc(i[0])}" alt="ER dashboard, ${esc(i[1])}" loading="lazy"></a><figcaption>${esc(i[1])}</figcaption></figure>`).join("")}</div><div class="rawt"><table><thead><tr>${ch.th.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${ch.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+ if(ch.type==="zoom"){h+=`<a class="zim" href="${esc(ch.img)}" target="_blank" rel="noopener"><img src="${esc(ch.img)}" alt="${esc(ch.title)} chart from the dashboard" loading="lazy"></a><dl class="sm"><dt>What it shows</dt><dd>${esc(ch.show)}</dd><dt>What it means</dt><dd>${esc(ch.mean)}</dd></dl>`}
+ if(ch.type==="views"){h+=`<div class="vw"><a href="${esc(ch.img)}" target="_blank" rel="noopener"><img src="${esc(ch.img)}" alt="${esc(ch.alt)}" loading="lazy"></a><table><thead><tr>${ch.th.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`}
+ if(ch.type==="afterimage"){h+=`<div class="aft"><div class="pane rw"><h3>Raw data: 20,000 UPI payments</h3><div class="rawt">${rawHTML()}</div><p class="nt2">Orange: negative "minutes since last payment" — impossible values I cleaned first.</p></div><div class="pane dc"><h3>Decision: add a check on new devices</h3>${chartHTML({type:"bars",title:"Fraud rate by signal, from the same 20,000 rows",unit:"%",rows:[["New device",12.4,2],["Known device",3.2,0],["IP mismatch",9.8,1],["IP matches",3.6,0],["KYC not verified",5.7,1],["KYC verified",3.5,0]]}).replace(/<details[\s\S]*?<\/details>/,"").replace(/^<h3[^>]*>[\s\S]*?<\/h3>/,'<p class="ctitle">Fraud rate by signal, from the same 20,000 rows</p>')}</div></div>`}
  if(ch.type==="flow"){h+=`<ol class="flow">${ch.rows.map(r=>`<li class="${r[2]?"hi":""}"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></li>`).join("")}</ol>`}
  return h+`<p class="cap">${esc(ch.cap||"")}</p>`};
+const RAW=[["TXN0013171",1533.88,"Android",0,-30240.6,0],["TXN0018200",577.16,"iOS",1,-389398.52,1],["TXN0016462",303.04,"Android",0,3626.48,0],["TXN0006480",1371.57,"Web",0,-351322.38,0],["TXN0015861",929.74,"Android",1,-270295.52,1]];
+const rawHTML=()=>`<table><thead><tr><th>Transaction</th><th>Amount ₹</th><th>Device</th><th>New device</th><th>Mins since last</th><th>Fraud</th></tr></thead><tbody>${RAW.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toFixed(2)}</td><td>${r[2]}</td><td>${r[3]}</td><td class="${r[4]<0?"odd":""}">${r[4].toLocaleString("en-IN")}</td><td>${r[5]}</td></tr>`).join("")}</tbody></table>`;
 const caseHTML=(p)=>{const c=p.cs;return `
-<div class="cbar"><div class="wrap"><strong>Case study</strong><button class="back" id="back" type="button">← Back to work</button></div></div>
+<div class="cbar"><div class="wrap"><strong>Case study</strong><button class="back" id="back" type="button">← Back to projects</button></div></div>
 <div class="chero"><div class="wrap"><span class="k">${p.status?"AI Lab · "+esc(p.status):"Analytics · "+esc(p.meta)}</span><h2 id="csh">${esc(c.title)}</h2><p>${esc(c.summary)}</p><div class="tools">${c.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></div>
 <div class="kpis wrap">${c.kpis.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
 <div class="band"><div class="wrap cgrid">
-<div><h3>${esc(c.h1||"The problem")}</h3><p>${esc(c.problem)}</p><p><strong>${esc(c.dataLabel||"Data")}:</strong> ${esc(c.data)}</p></div>
+<div><h3>${esc(c.h1||"The problem")}</h3><p>${esc(c.problem)}</p><p><strong>${esc(c.dataLabel||"Data")}:</strong> ${esc(c.data)}</p>${c.raw?`<h3 style="font-size:19px;margin-top:26px">Five raw rows, before cleaning</h3><div class="rawt">${rawHTML()}</div><p class="cap">Orange: negative "minutes since last payment" — impossible values I cleaned first.</p>`:""}</div>
 <div class="charts">${(c.charts||[]).map(chartHTML).join("")}</div>
 </div></div>
-${c.shots?`<div class="band shots"><div class="wrap"><h3>The dashboard</h3><div class="sg">${c.shots.map(i=>`<a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy"><span>${esc(i.alt)}</span></a>`).join("")}</div></div></div>`:""}
+${c.deep?`<div class="band deep"><div class="wrap"><h3 class="dh">What the data shows</h3><p class="dp">${c.deep.length} views, each built from the project's own data.</p><div class="dg">${c.deep.map(ch=>`<figure data-picture aria-label="${esc(ch.title)}" class="fc${/afterimage|views|pair/.test(ch.type)||ch.wide?" wide":""}">${chartHTML(ch)}</figure>`).join("")}</div></div></div>`:""}
+${c.shots?`<div class="band shots"><div class="wrap"><h3>The dashboard I built</h3>${c.reveal?`<div class="cmp" id="cmp"><img src="${esc(c.shots[0].src)}" alt="${esc(c.shots[0].alt)}"><img class="top2" src="${esc(c.shots[1].src)}" alt="${esc(c.shots[1].alt)}"><i class="ln"></i></div><label class="cap" for="cmpr">Drag to compare: sales over time (left) and sales by city, brand and payment (right).</label><input class="cmpr" id="cmpr" type="range" min="0" max="100" value="50"><h3 style="font-size:19px;margin:22px 0 12px">More views</h3>`:""}${c.crop?`<div class="crop2"><a href="${esc(c.shots[0].src)}" target="_blank" rel="noopener"><img src="${esc(c.shots[0].src)}" alt="${esc(c.shots[0].alt)}" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line)"></a><figure style="margin:0"><div class="zm" role="img" aria-label="${esc(c.crop.alt)}" style="background-image:url(${esc(c.crop.src)});background-size:${esc(c.crop.size)};background-position:${esc(c.crop.pos)}"></div><figcaption class="cap" style="margin-top:8px">${esc(c.crop.cap)}</figcaption></figure></div>`:`<div class="sg">${(c.reveal?c.shots.slice(2):c.shots).map(i=>`<a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy"><span>${esc(i.alt)}</span></a>`).join("")}</div>`}</div></div>`:""}
 <div class="band" style="background:var(--card)"><div class="wrap cgrid">
 <div><h3>${esc(c.h2||"How I approached it")}</h3><ol class="steps">${c.steps.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
 <div><h3>${esc(c.h3||"What I found")}</h3><div class="find">${c.findings.map(f=>`<div><strong>${esc(f[0])}</strong>${esc(f[1])}</div>`).join("")}</div>
@@ -403,6 +531,7 @@ ${c.shots?`<div class="band shots"><div class="wrap"><h3>The dashboard</h3><div 
 const route=()=>{const slug=location.hash.slice(1);const p=[...DATA.analytics,...DATA.ai].find(x=>x.slug&&x.slug===slug);
  if(p){lastFocus=document.activeElement;cs.innerHTML=caseHTML(p);cs.hidden=false;cs.scrollTop=0;document.body.style.overflow="hidden";
   $("back").addEventListener("click",()=>{location.hash="doors"});$("back").focus();
+  const rg=$("cmpr");if(rg)rg.addEventListener("input",()=>$("cmp").style.setProperty("--x",rg.value+"%"));
   if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.from(cs,{opacity:0,y:30,duration:.45,ease:"power3.out"});gsap.from(cs.querySelectorAll(".kpi,.waf i.f,.colc em,.flow li,.steps li,.find div"),{opacity:0,y:16,duration:.5,stagger:.03,delay:.2})}}
  else if(!cs.hidden){cs.hidden=true;cs.innerHTML="";document.body.style.overflow=""}};
 /* ---- AI chat (calls /api/chat on the deployed site) ---- */
@@ -420,7 +549,7 @@ fab.addEventListener("click",()=>openChat(chat.hidden));$("chx").addEventListene
 const ask=async q=>{q=q.trim();if(!q||busy)return;busy=true;$("sug").hidden=true;add(q,"u");hist.push({role:"user",content:q});cq.value="";const t=add("Thinking…","b t");
  try{const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-8)})});
   if(!r.ok)throw 0;const j=await r.json();const reply=j.reply||"Sorry, I couldn't answer that.";t.className="m b";hist.push({role:"assistant",content:reply});await typeOut(t,reply)}
- catch{t.className="m b";t.textContent="The assistant is not reachable right now. You can email Badal at "+DATA.profile.email+".";hist.pop()}
+ catch{t.className="m b";t.textContent="The assistant isn't answering. Your question wasn't sent — email "+DATA.profile.email+" instead.";hist.pop()}
  busy=false;msgs.scrollTop=msgs.scrollHeight};
 $("cf").addEventListener("submit",e=>{e.preventDefault();ask(cq.value)});
 $("sug").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
@@ -434,9 +563,17 @@ cs.addEventListener("mouseout",e=>{const c=e.target.closest(".colc");if(c&&!c.co
 addEventListener("hashchange",route);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!cs.hidden)location.hash="doors"});
 route();
-$("ai").innerHTML=DATA.ai.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} · Case study →</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} ↗</small></a></li>`).join("");
-$("tl").insertAdjacentHTML("beforeend",DATA.jobs.map(j=>`<article class="job rv"><div class="jh"><h3>${esc(j.role)}</h3><time>${esc(j.when)}</time></div><div class="co">${esc(j.co)}</div><ul>${j.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></article>`).join(""));
-$("cg").innerHTML=DATA.certs.map(c=>`<a class="cert rv" href="${esc(c.url)}" ${ext}><span class="is">${esc(c.by)}</span><h3>${esc(c.name)}</h3><span class="st2 ${c.done?"done":"prog"}">${c.done?"Completed · view credential ↗":"In progress"}</span></a>`).join("");
+$("ai").innerHTML=DATA.ai.map(p=>p.cs?`<li><a href="#${esc(p.slug)}"><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} · Read case study</small></a></li>`:`<li><a href="${esc(p.url)}" ${ext}><span>${esc(p.name)}</span><small class="ok">${esc(p.status)} ↗</small></a></li>`).join("");
+$("tl").insertAdjacentHTML("beforeend",DATA.jobs.map(j=>`<article class="job rv"><div class="jh"><h3>${esc(j.role)}</h3><time>${esc(j.when)}</time></div><div class="co">${esc(j.co)}</div><ul>${j.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${j.more?`<button class="jm" type="button" data-j="${DATA.jobs.indexOf(j)}">See everything I did</button>`:""}</article>`).join(""));
+const jd=$("jd");
+$("tl").addEventListener("click",e=>{const b=e.target.closest(".jm");if(!b)return;const j=DATA.jobs[b.dataset.j],m=j.more;
+ jd.innerHTML=`<div class="jdh"><div><span>${esc(j.when)}</span><h2 id="jdt">${esc(j.role)}</h2><p>${esc(j.co)}</p></div><button class="chx" type="button" aria-label="Close" data-x>×</button></div>
+ <div class="jdb"><p class="ab">${esc(m.about)}</p><div class="jk">${m.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
+ <h3>What I did</h3><div class="find">${m.did.map(d=>`<div><strong>${esc(d[0])}</strong>${esc(d[1])}</div>`).join("")}</div>
+ <h3>Tools and skills</h3><div class="jt">${m.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>`;
+ jd.showModal();jd.querySelector("[data-x]").focus()});
+jd.addEventListener("click",e=>{if(e.target===jd||e.target.closest("[data-x]"))jd.close()});
+$("cg").innerHTML=DATA.certs.map(c=>`<a class="cert rv" href="${esc(c.url)}" ${ext}><span class="is">${esc(c.by)}</span><h3>${esc(c.name)}</h3><span class="st2 ${c.done?"done":"prog"}">${c.done?"View credential":"In progress"}</span></a>`).join("");
 
 /* split headline into words */
 const h=document.querySelector(".split");

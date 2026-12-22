@@ -98,7 +98,61 @@
       "type": "waffle",
       "title": "Fraud at a glance",
       "pct": 3.82,
-      "cap": "Each square = 1% of transactions. About 3.82% were fraud."
+      "cap": "Each square = 1% of transactions. The last coral square is filled 82%.",
+      "claim": "3.82% of 20,000 payments were fraud — about 1 in 26."
+     }
+    ],
+    "findings": [
+     [
+      "New devices are the strongest signal",
+      "12.4% fraud vs 3.2% on known devices — about 3.8x higher."
+     ],
+     [
+      "IP mismatch and unverified KYC add risk",
+      "About 2.7x and 1.6x higher fraud than their safe counterparts."
+     ],
+     [
+      "Night-time payments",
+      "5.3% fraud vs 3.1% in the day — about 1.7x higher."
+     ],
+     [
+      "Fraud is steady and everywhere",
+      "Cases build up at the same pace all year and appear in every city tier: Tier 2 (288), Tier 1 (278) and Tier 3 (197)."
+     ],
+     [
+      "Merchant payments carry the most cases",
+      "P2M payments show the most fraud cases, followed by P2P."
+     ],
+     [
+      "Payment apps and merchant categories",
+      "Fraud compared side by side to spot weak spots."
+     ]
+    ],
+    "reco": "Rule-based alerts on high-risk signals, plus step-up authentication (extra verification) for new devices and unverified KYC accounts.",
+    "links": [
+     [
+      "Open live dashboard",
+      "https://datastudio.google.com/u/0/reporting/384f4d14-74c7-49dc-97fa-6e1495f6fee7/page/dqYyF"
+     ],
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/FRAUD-UPI-TRANSACTION-ANALYSIS"
+     ]
+    ],
+    "deep": [
+     {
+      "type": "afterimage",
+      "title": "From raw rows to the decision",
+      "claim": "Five real rows went in messy; a new-device check came out."
+     },
+     {
+      "type": "zoom",
+      "img": "img/upi-by-date.jpg",
+      "title": "Fraud cases over the year (running total)",
+      "claim": "Fraud built up at a steady pace all year, reaching 763 cases by December.",
+      "show": "A running total of fraud cases from 1 January. The line rises at almost the same slope every month.",
+      "mean": "There is no single attack or spike. Fraud is a constant, everyday risk, so checks have to run all the time, not only during busy periods.",
+      "wide": true
      },
      {
       "type": "bars",
@@ -108,7 +162,7 @@
        [
         "New device",
         12.4,
-        1
+        2
        ],
        [
         "Known device",
@@ -147,44 +201,157 @@
        ]
       ],
       "pairs": true,
-      "cap": "Computed from the project's 20,000-row dataset."
+      "cap": "Coral: the strongest signal. Dark green: other risky groups. Grey: their safe counterparts. Computed from the project's 20,000-row dataset.",
+      "claim": "Payments from a new device were fraud 12.4% of the time — about 3.8x known devices.",
+      "note": [
+       0,
+       "3.8x higher — the strongest single signal."
+      ]
+     },
+     {
+      "type": "bars",
+      "title": "How much each signal raises fraud",
+      "claim": "Ranked: a new device raises fraud the most, night-time the least.",
+      "unit": "x",
+      "rows": [
+       [
+        "New device",
+        3.8,
+        2
+       ],
+       [
+        "IP mismatch",
+        2.7,
+        1
+       ],
+       [
+        "Night-time",
+        1.7,
+        1
+       ],
+       [
+        "KYC not verified",
+        1.6,
+        1
+       ]
+      ],
+      "cap": "Risky group's fraud rate divided by its safe counterpart's."
+     },
+     {
+      "type": "zoom",
+      "img": "img/upi-by-type.jpg",
+      "title": "Fraud cases by payment type",
+      "claim": "Merchant payments (P2M) carry the most fraud cases, then person-to-person (P2P) payments.",
+      "show": "Fraud cases split by what the payment was for: paying a merchant, sending to a person, bills, recharges, EMIs and subscriptions.",
+      "mean": "Extra checks at merchant checkout would cover the largest share of fraud cases.",
+      "wide": false
+     },
+     {
+      "type": "bars",
+      "title": "Fraud cases by city tier",
+      "claim": "Tier 2 cities had the most fraud cases (288), just ahead of Tier 1 (278).",
+      "unit": "",
+      "rows": [
+       [
+        "Tier 2",
+        288,
+        2
+       ],
+       [
+        "Tier 1",
+        278,
+        1
+       ],
+       [
+        "Tier 3",
+        197,
+        0
+       ]
+      ],
+      "cap": "All 763 fraud cases. Fraud is not limited to big cities, so rules should apply in every tier."
+     },
+     {
+      "type": "meter",
+      "title": "Fraud cases by device",
+      "claim": "65.5% of fraud cases came from Android devices.",
+      "unit": "%",
+      "rows": [
+       [
+        "Android",
+        65.5,
+        1
+       ],
+       [
+        "iOS",
+        26.1,
+        0
+       ],
+       [
+        "Web",
+        8.4,
+        0
+       ]
+      ],
+      "brk": "Android",
+      "cap": "These are counts of fraud cases, not rates, so they partly follow how many payments each device makes."
+     },
+     {
+      "type": "zoom",
+      "img": "img/upi-by-app.jpg",
+      "title": "Fraud cases by payment app",
+      "claim": "GPay and PhonePe show the most of the 763 fraud cases, followed by Paytm.",
+      "show": "Fraud cases for each UPI app: GPay, PhonePe, Paytm, Amazon Pay, BHIM and WhatsApp Pay.",
+      "mean": "These are counts, so the biggest apps naturally show more cases. Comparing the fraud rate per app is the fairer test of which app is riskier.",
+      "wide": false
+     },
+     {
+      "type": "views",
+      "title": "Fraud on the India map",
+      "claim": "Mumbai had 1,104 transactions and 39 fraud cases, the most of any city on the map.",
+      "img": "img/upi-map.jpg",
+      "alt": "Looker Studio map of UPI transactions and fraud cases across Indian cities",
+      "th": [
+       "Mumbai",
+       "Value"
+      ],
+      "rows": [
+       [
+        "Transactions",
+        "1,104"
+       ],
+       [
+        "Fraud cases",
+        39
+       ],
+       [
+        "Fraud rate",
+        "3.5%"
+       ],
+       [
+        "All-India fraud rate",
+        "3.82%"
+       ]
+      ],
+      "cap": "Bigger, darker circles mean more fraud cases. Mumbai's fraud rate (3.5%) is close to the all-India 3.82%, so its high count comes from high payment volume, not higher risk."
      }
     ],
-    "findings": [
-     [
-      "New devices are the strongest signal",
-      "12.4% fraud vs 3.2% on known devices — about 3.8x higher."
-     ],
-     [
-      "IP mismatch and unverified KYC add risk",
-      "About 2.7x and 1.6x higher fraud than their safe counterparts."
-     ],
-     [
-      "Night-time payments",
-      "5.3% fraud vs 3.1% in the day — about 1.7x higher."
-     ],
-     [
-      "Payment apps and merchant categories",
-      "Fraud compared side by side to spot weak spots."
-     ]
-    ],
-    "reco": "Rule-based alerts on high-risk signals, plus step-up authentication (extra verification) for new devices and unverified KYC accounts.",
-    "links": [
-     [
-      "Open live dashboard",
-      "https://datastudio.google.com/u/0/reporting/384f4d14-74c7-49dc-97fa-6e1495f6fee7/page/dqYyF"
-     ],
-     [
-      "View on GitHub",
-      "https://github.com/Badal214112-gif/FRAUD-UPI-TRANSACTION-ANALYSIS"
-     ]
+    "shots": [
+     {
+      "src": "img/upi-dashboard.jpg",
+      "alt": "Looker Studio dashboard: KPIs, fraud by date, payment type, app, device and city tier"
+     },
+     {
+      "src": "img/upi-map.jpg",
+      "alt": "Looker Studio map page: transactions and fraud cases by city"
+     }
     ]
    },
    "skills": [
     "SQL",
     "BigQuery",
     "Looker Studio"
-   ]
+   ],
+   "key": "3.8x fraud on new devices"
   },
   {
    "name": "Mobile Sales & Business Performance",
@@ -192,7 +359,7 @@
    "slug": "mobile-sales",
    "url": "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT",
    "cs": {
-    "title": "Where ₹76.9 Cr of mobile sales really comes from",
+    "title": "Two cities bring in 43% of ₹76.9 Cr in mobile sales",
     "summary": "An end-to-end sales analysis of ~4,000 transactions (2021–2024) across cities, brands, months and payment methods — turned into an interactive Power BI dashboard.",
     "tools": [
      "Python",
@@ -231,12 +398,12 @@
        [
         "Delhi",
         26.5,
-        1
+        2
        ],
        [
         "Mumbai",
         16.5,
-        1
+        2
        ],
        [
         "Ranchi (next best)",
@@ -249,8 +416,71 @@
         0
        ]
       ],
-      "cap": "Delhi and Mumbai together bring in 43% of revenue; no other city passes 4%."
+      "cap": "Share of total revenue, ₹76.9 Cr.",
+      "claim": "Delhi and Mumbai together bring in 43% of revenue.",
+      "note": [
+       1,
+       "Together 43%; no other city passes 4%."
+      ]
+     }
+    ],
+    "steps": [
+     "Cleaned data in Pandas: duplicates, dates, missing values, mixed day names",
+     "Engineered total sale and rating-status columns",
+     "Loaded into MySQL with SQLAlchemy and ran revenue queries",
+     "Explored trends by city, brand, month and payment method",
+     "Ran a two-sample t-test: premium vs budget brands",
+     "Built an interactive Power BI dashboard"
+    ],
+    "findings": [
+     [
+      "Revenue is concentrated",
+      "Delhi and Mumbai drive ~43% of revenue — a clear signal for where to expand next."
+     ],
+     [
+      "Premium brands earn more per sale",
+      "Apple, Samsung and OnePlus bring higher revenue per transaction than Vivo and Xiaomi (t-test, p = 0.04)."
+     ],
+     [
+      "Two brands, 42% of revenue",
+      "Apple (₹16.16 Cr) and Samsung (₹16.00 Cr) together bring in 42% of all sales."
+     ],
+     [
+      "Demand is seasonal",
+      "Monthly revenue swings 11–15%, peaking in July and dipping in September."
+     ],
+     [
+      "UPI leads payments",
+      "26.4% of transactions are paid by UPI, ahead of cards and cash."
+     ],
+     [
+      "Customers are mostly happy",
+      "61% of sales were rated good and 8% poor."
+     ]
+    ],
+    "reco": "Use Delhi and Mumbai as the template for regional expansion, tilt inventory toward premium brands, stock up before the July peak, and run UPI-linked promotions.",
+    "links": [
+     [
+      "View on GitHub",
+      "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT"
+     ]
+    ],
+    "shots": [
+     {
+      "src": "img/ms-period.jpg",
+      "alt": "Power BI: sales vs same period last year, by year, quarter and month"
      },
+     {
+      "src": "img/ms-overview.jpg",
+      "alt": "Power BI: sales by city, month, rating, payment method, model, day and brand"
+     },
+     {
+      "src": "img/ms-mtd.jpg",
+      "alt": "Power BI: month-to-date sales report"
+     }
+    ],
+    "reveal": true,
+    "deep": [
      {
       "type": "cols",
       "title": "Revenue by month (₹ Cr, all years)",
@@ -304,56 +534,141 @@
         6.42
        ]
       ],
-      "cap": "July peaks; September is the weakest month — an 11–15% seasonal swing.",
+      "cap": "Dashed line: monthly average ₹6.41 Cr. Demand swings 11–15% through the year.",
       "pre": "₹",
-      "unit": " Cr"
-     }
-    ],
-    "steps": [
-     "Cleaned data in Pandas: duplicates, dates, missing values, mixed day names",
-     "Engineered total sale and rating-status columns",
-     "Loaded into MySQL with SQLAlchemy and ran revenue queries",
-     "Explored trends by city, brand, month and payment method",
-     "Ran a two-sample t-test: premium vs budget brands",
-     "Built an interactive Power BI dashboard"
-    ],
-    "findings": [
-     [
-      "Revenue is concentrated",
-      "Delhi and Mumbai drive ~43% of revenue — a clear signal for where to expand next."
-     ],
-     [
-      "Premium brands earn more per sale",
-      "Apple, Samsung and OnePlus bring higher revenue per transaction than Vivo and Xiaomi (t-test, p = 0.04)."
-     ],
-     [
-      "Demand is seasonal",
-      "Monthly revenue swings 11–15%, peaking in July and dipping in September."
-     ],
-     [
-      "UPI leads payments",
-      "26.4% of transactions are paid by UPI, ahead of cards and cash."
-     ]
-    ],
-    "reco": "Use Delhi and Mumbai as the template for regional expansion, tilt inventory toward premium brands, stock up before the July peak, and run UPI-linked promotions.",
-    "links": [
-     [
-      "View on GitHub",
-      "https://github.com/Badal214112-gif/MOBILE-SALES-ANALYTICS-PROJECT"
-     ]
-    ],
-    "shots": [
-     {
-      "src": "img/mobile-sales-1.jpg",
-      "alt": "Power BI dashboard: yearly and quarterly sales vs last year"
+      "unit": " Cr",
+      "claim": "July is the best month (₹6.96 Cr); September the weakest (₹5.69 Cr).",
+      "avgLine": true
      },
      {
-      "src": "img/mobile-sales-2.jpg",
-      "alt": "Power BI dashboard: sales by city, brand, payment method and ratings"
+      "type": "zoom",
+      "img": "img/ms-city.jpg",
+      "title": "Sales by city (Power BI map)",
+      "claim": "The biggest circles sit on Delhi and Mumbai.",
+      "show": "Each circle is a city; a bigger circle means more revenue.",
+      "mean": "Two metros carry 43% of revenue, so they are the model for opening in the next cities.",
+      "wide": false
      },
      {
-      "src": "img/mobile-sales-3.jpg",
-      "alt": "Power BI dashboard: month-to-date sales trend"
+      "type": "bars",
+      "title": "Revenue by brand (top 2)",
+      "claim": "Apple and Samsung alone bring in ₹32.2 Cr, 42% of all revenue.",
+      "pre": "₹",
+      "unit": " Cr",
+      "rows": [
+       [
+        "Apple",
+        16.16,
+        2
+       ],
+       [
+        "Samsung",
+        16.0,
+        1
+       ]
+      ],
+      "cap": "Apple ₹16.16 Cr from 783 transactions; Samsung ₹16.00 Cr from 775. Total revenue ₹76.9 Cr.",
+      "dec": 2
+     },
+     {
+      "type": "zoom",
+      "img": "img/ms-models.jpg",
+      "title": "Top mobile models by revenue",
+      "claim": "iPhone SE, OnePlus Nord and Galaxy Note 20 are the top-selling models.",
+      "show": "Revenue for the three best-selling models, all close to each other.",
+      "mean": "Premium-brand models lead, which matches the t-test: premium brands earn more per sale (p = 0.04).",
+      "wide": false
+     },
+     {
+      "type": "zoom",
+      "img": "img/ms-qty.jpg",
+      "title": "Units sold by month (all years)",
+      "claim": "Most phones sell in July (1,700) and March (1,696); fewest in February (1,451).",
+      "show": "Number of phones sold in each month, added across 2021–2024.",
+      "mean": "Stock should be built up before March and July. February is low partly because it is the shortest month.",
+      "wide": true
+     },
+     {
+      "type": "zoom",
+      "img": "img/ms-day.jpg",
+      "title": "Revenue by day of the week",
+      "claim": "Monday, Friday and Tuesday bring the most sales (about ₹2.6 Cr each); Thursday the least (₹2.32 Cr).",
+      "show": "Total revenue for each weekday, from highest to lowest.",
+      "mean": "Thursday and Wednesday are the slowest days, so they are the natural days to test promotions.",
+      "wide": false
+     },
+     {
+      "type": "meter",
+      "title": "Customer ratings",
+      "claim": "61% of the 3,835 sales were rated good; 8% were rated poor.",
+      "unit": "%",
+      "rows": [
+       [
+        "Good",
+        60.8,
+        1
+       ],
+       [
+        "Average",
+        31.2,
+        0
+       ],
+       [
+        "Poor",
+        8.1,
+        0
+       ]
+      ],
+      "brk": "Good",
+      "cap": "2,331 good, 1,195 average and 309 poor ratings."
+     },
+     {
+      "type": "meter",
+      "title": "Transactions by payment method",
+      "claim": "UPI leads at 26.4%, but all four methods are close.",
+      "unit": "%",
+      "rows": [
+       [
+        "UPI",
+        26.36,
+        1
+       ],
+       [
+        "Debit card",
+        24.72,
+        0
+       ],
+       [
+        "Credit card",
+        24.69,
+        0
+       ],
+       [
+        "Cash",
+        24.22,
+        0
+       ]
+      ],
+      "brk": "UPI",
+      "cap": "Customers use every method, so a store has to accept all four; UPI-linked offers can nudge the leader."
+     },
+     {
+      "type": "zoom",
+      "img": "img/ms-quarters.jpg",
+      "title": "Top quarters by revenue",
+      "claim": "The best quarter was Q1 2022 at ₹6.69 Cr; the top five all sit between ₹6.4 Cr and ₹6.7 Cr.",
+      "show": "Quarters ranked by total sales, with the same quarter of the previous year beside them.",
+      "mean": "Sales stay steady quarter to quarter, so the business can plan inventory on a stable base.",
+      "wide": false
+     },
+     {
+      "type": "zoom",
+      "img": "img/ms-mtd.jpg",
+      "title": "Month-to-date report: January 2022",
+      "claim": "In January 2022, sales built up steadily to ₹2.28 Cr from 116 transactions.",
+      "show": "A running total of sales through one month, picked with the year and month slicers. Here: 604 phones, average price ₹37.69K.",
+      "mean": "The month-to-date page lets a manager check mid-month whether sales are on track.",
+      "wide": true
      }
     ]
    },
@@ -361,7 +676,8 @@
     "Python",
     "SQL",
     "Power BI"
-   ]
+   ],
+   "key": "43% of ₹76.9 Cr from 2 cities"
   },
   {
    "name": "Hospital ER Analytics (9,216 visits)",
@@ -401,7 +717,7 @@
     "data": "9,216 ER visits from Apr 2023 to Oct 2024: admission time, age, gender, department referral, admission flag, wait time and satisfaction score (0–10).",
     "charts": [
      {
-      "type": "bars",
+      "type": "meter",
       "title": "Patients by wait time",
       "unit": "%",
       "rows": [
@@ -431,36 +747,8 @@
         1
        ]
       ],
-      "cap": "59.3% of patients waited more than 30 minutes."
-     },
-     {
-      "type": "cols",
-      "title": "Average satisfaction (0–10) by wait time",
-      "rows": [
-       [
-        "10–20",
-        5.21
-       ],
-       [
-        "21–30",
-        4.84
-       ],
-       [
-        "31–40",
-        4.82
-       ],
-       [
-        "41–50",
-        5.09
-       ],
-       [
-        "51–60",
-        4.97
-       ]
-      ],
-      "cap": "Scores stay between 4.8 and 5.2 at every wait level. Correlation: −0.02.",
-      "tipLabel": " min wait",
-      "unit": "/10"
+      "cap": "The whole bar is all 9,216 visits. Coral segments: waits over 30 minutes.",
+      "claim": "59.3% of patients waited more than 30 minutes."
      }
     ],
     "steps": [
@@ -477,7 +765,7 @@
       "Average wait is 35.3 minutes; 59% of patients wait longer than 30."
      ],
      [
-      "Wait time does not explain satisfaction",
+      "Longer waits didn't lower satisfaction",
       "Correlation is −0.02. Average scores sit between 4.8 and 5.2 whether patients waited 15 or 55 minutes."
      ],
      [
@@ -503,7 +791,172 @@
     "shots": [
      {
       "src": "img/hospital-er.jpg",
-      "alt": "Excel dashboard: patients, wait time, satisfaction, referrals and age groups"
+      "alt": "Excel ER dashboard, May 2024: patients, wait time, satisfaction, admissions, age groups and referrals"
+     },
+     {
+      "src": "img/hospital-mar.jpg",
+      "alt": "Excel ER dashboard, March 2024, using the month and year slicers"
+     }
+    ],
+    "deep": [
+     {
+      "type": "cols",
+      "title": "Average satisfaction (0–10) by wait time",
+      "rows": [
+       [
+        "10–20",
+        5.21
+       ],
+       [
+        "21–30",
+        4.84
+       ],
+       [
+        "31–40",
+        4.82
+       ],
+       [
+        "41–50",
+        5.09
+       ],
+       [
+        "51–60",
+        4.97
+       ]
+      ],
+      "cap": "Drawn on the full 0–10 scale. Scores stay between 4.8 and 5.2 at every wait level. Correlation: −0.02.",
+      "tipLabel": " min wait",
+      "unit": "/10",
+      "claim": "Satisfaction stays near 5 out of 10, however long patients wait.",
+      "max": 10
+     },
+     {
+      "type": "range",
+      "title": "Patients per day",
+      "claim": "An average day brings 16 patients, but days range from 7 to 30.",
+      "min": 0,
+      "max": 32,
+      "marks": [
+       [
+        7,
+        "quietest day"
+       ],
+       [
+        16,
+        "average"
+       ],
+       [
+        30,
+        "busiest day"
+       ]
+      ],
+      "cap": "9,216 visits over 19 months. Saturday is busiest (1,377 visits), Wednesday quietest (1,260)."
+     },
+     {
+      "type": "pair",
+      "title": "The same dashboard, two months of 2024",
+      "claim": "Month to month the picture barely changes: about 500 patients, a 36-minute wait and a satisfaction score near 5.",
+      "imgs": [
+       [
+        "img/hospital-er.jpg",
+        "May 2024"
+       ],
+       [
+        "img/hospital-mar.jpg",
+        "March 2024"
+       ]
+      ],
+      "th": [
+       "",
+       "May 2024",
+       "March 2024"
+      ],
+      "rows": [
+       [
+        "Patients",
+        "519",
+        "506"
+       ],
+       [
+        "Average wait",
+        "35.81 min",
+        "35.88 min"
+       ],
+       [
+        "Satisfaction score",
+        "5.15",
+        "5.33"
+       ],
+       [
+        "Admitted",
+        "266 (51.25%)",
+        "253 (50%)"
+       ],
+       [
+        "No referral",
+        "313",
+        "311"
+       ]
+      ],
+      "cap": "Picked with the month and year slicers. The stable numbers show the wait problem is built into how the ER runs, not a one-off bad month."
+     },
+     {
+      "type": "zoom",
+      "img": "img/er-referral.jpg",
+      "title": "Patients by department referral, March 2024",
+      "claim": "311 of 506 patients in March (61%) came with no department referral.",
+      "show": "How March patients were referred: no referral, general practice, orthopedics, cardiology and smaller departments.",
+      "mean": "Most patients walk straight in. Triage at the door matters more than coordinating with departments.",
+      "wide": false
+     },
+     {
+      "type": "zoom",
+      "img": "img/er-age.jpg",
+      "title": "Patients by age group, March 2024",
+      "claim": "Patients come from every age group; no single group dominates.",
+      "show": "March patients in ten-year age bands, from 0–9 to 70–79. Most bands have 64–74 patients; 40–49 (45) and 70–79 (47) are the smallest.",
+      "mean": "Staff and equipment have to cover children, adults and elderly patients alike, every month.",
+      "wide": false
+     },
+     {
+      "type": "meter",
+      "title": "Satisfaction responses",
+      "claim": "Only 2,517 of 9,216 patients (27%) gave a satisfaction score.",
+      "unit": "%",
+      "rows": [
+       [
+        "Gave a score",
+        27.3,
+        1
+       ],
+       [
+        "No score",
+        72.7,
+        0
+       ]
+      ],
+      "brk": "Gave a score",
+      "cap": "Scored patients averaged 5.0 out of 10."
+     },
+     {
+      "type": "meter",
+      "title": "Department referral",
+      "claim": "58.6% of visits had no department referral.",
+      "unit": "%",
+      "rows": [
+       [
+        "No referral",
+        58.6,
+        1
+       ],
+       [
+        "Referred to a department",
+        41.4,
+        0
+       ]
+      ],
+      "brk": "No referral",
+      "cap": "Share of 9,216 visits."
      }
     ]
    },
@@ -511,7 +964,8 @@
     "Python",
     "SQL",
     "Excel"
-   ]
+   ],
+   "key": "59% waited over 30 min"
   },
   {
    "name": "Blinkit Sales Analysis Dashboard",
@@ -520,7 +974,7 @@
    "url": "https://github.com/Badal214112-gif/BLINKIT-SALES-ANALYSIS-DASHBOARD",
    "cs": {
     "title": "Which outlets and categories drive Blinkit's grocery sales",
-    "summary": "An Excel analysis of 8,523 item-level sales across 10 outlets and 16 categories, built into an interactive dashboard with slicers.",
+    "summary": "An Excel analysis of 8,522 item-level sales across 10 outlets and 16 categories, built into an interactive dashboard with slicers.",
     "tools": [
      "Excel",
      "Pivot tables",
@@ -530,11 +984,11 @@
     ],
     "kpis": [
      [
-      "₹1.20M",
+      "$1.20M",
       "total sales"
      ],
      [
-      "8,523",
+      "8,522",
       "item sales records"
      ],
      [
@@ -547,7 +1001,7 @@
      ]
     ],
     "problem": "A quick-commerce grocery business wants to know where its sales come from: which outlet types, city tiers and product categories deserve more focus.",
-    "data": "8,523 records of 1,559 items: category, fat content, outlet type, size, city tier, establishment year, item visibility, weight, sales and rating.",
+    "data": "8,522 records of 1,559 items: category, fat content, outlet type, size, city tier, establishment year, item visibility, weight, sales and rating.",
     "charts": [
      {
       "type": "bars",
@@ -557,12 +1011,12 @@
        [
         "Fruits & Vegetables",
         14.8,
-        1
+        2
        ],
        [
         "Snack Foods",
         14.6,
-        1
+        2
        ],
        [
         "Household",
@@ -585,35 +1039,8 @@
         0
        ]
       ],
-      "cap": "The top 5 categories make up 59% of all sales."
-     },
-     {
-      "type": "bars",
-      "title": "Sales share by outlet type",
-      "unit": "%",
-      "rows": [
-       [
-        "Supermarket Type 1",
-        65.5,
-        1
-       ],
-       [
-        "Grocery Store",
-        12.6,
-        0
-       ],
-       [
-        "Supermarket Type 2",
-        10.9,
-        0
-       ],
-       [
-        "Supermarket Type 3",
-        10.9,
-        0
-       ]
-      ],
-      "cap": "Average sale per item stays at 140–142 in every outlet type."
+      "cap": "The top 5 categories make up 59% of all sales.",
+      "claim": "Fruits & vegetables and snack foods lead the 16 categories."
      }
     ],
     "steps": [
@@ -635,11 +1062,15 @@
      ],
      [
       "Volume, not ticket size, drives the gap",
-      "Average sale per item is 140–142 in every tier, size and outlet type, so outlets win by stocking and selling more items."
+      "Average sale per item is $140–142 in every tier, size and outlet type, so outlets win by stocking and selling more items."
      ],
      [
       "Two categories lead",
       "Fruits & vegetables (14.8%) and snack foods (14.6%) top the 16 categories."
+     ],
+     [
+      "Low-fat and medium outlets lead",
+      "Low-fat items bring 65% of sales, and medium-size outlets earn 42%, more than large ones (21%)."
      ],
      [
       "Data gaps to fix",
@@ -655,14 +1086,171 @@
     ],
     "shots": [
      {
-      "src": "img/blinkit.jpg",
-      "alt": "Excel dashboard: total sales, outlet size, location, type and item categories"
+      "src": "img/blinkit-full.jpg",
+      "alt": "Excel dashboard: KPIs, fat content, item sales, outlet sales, establishment year, size, location and type, with a filter panel"
+     }
+    ],
+    "deep": [
+     {
+      "type": "zoom",
+      "img": "img/bk-type.jpg",
+      "title": "Outlet type: total sales, average sale and number of items",
+      "claim": "Supermarket Type 1 sells more because it stocks far more items, not because each sale is bigger.",
+      "show": "For each outlet type: total sales, average sale per item and number of items. Supermarket Type 1 has $787.5K in sales from 5,577 items; the other three types have 928 to 1,083 items each.",
+      "mean": "Every outlet type averages $140–142 per item. The gap comes from range and volume, so adding items is the lever that grows sales.",
+      "wide": true
+     },
+     {
+      "type": "bars",
+      "title": "Sales share by outlet type",
+      "unit": "%",
+      "rows": [
+       [
+        "Supermarket Type 1",
+        65.5,
+        2
+       ],
+       [
+        "Grocery Store",
+        12.6,
+        0
+       ],
+       [
+        "Supermarket Type 2",
+        10.9,
+        0
+       ],
+       [
+        "Supermarket Type 3",
+        10.9,
+        0
+       ]
+      ],
+      "cap": "Average sale per item stays at $140–142 in every outlet type.",
+      "claim": "Supermarket Type 1 outlets bring in 65.5% of sales."
+     },
+     {
+      "type": "bars",
+      "title": "Sales share by city tier",
+      "claim": "Tier 3 cities bring in the most sales: 39.3%.",
+      "unit": "%",
+      "rows": [
+       [
+        "Tier 3",
+        39.3,
+        2
+       ],
+       [
+        "Tier 2",
+        32.7,
+        0
+       ],
+       [
+        "Tier 1",
+        28.0,
+        0
+       ]
+      ],
+      "cap": "Average sale per item stays at $140–142 in every tier, so the gap comes from volume."
+     },
+     {
+      "type": "zoom",
+      "img": "img/bk-items.jpg",
+      "title": "Sales by item category (all 16)",
+      "claim": "Fruits & vegetables ($178.1K) and snack foods ($175.4K) lead; seafood is last at $9.1K.",
+      "show": "Total sales for every one of the 16 categories, largest first.",
+      "mean": "The top five categories make up 59% of sales, so stock-outs there would hurt most.",
+      "wide": false
+     },
+     {
+      "type": "zoom",
+      "img": "img/bk-tierfat.jpg",
+      "title": "Sales by city tier, low-fat vs regular",
+      "claim": "Low-fat items outsell regular items in every city tier.",
+      "show": "For each tier, the green bar is low-fat sales and the yellow bar is regular. Tier 3 low-fat leads at $306.8K.",
+      "mean": "The low-fat preference holds everywhere, so it is a range decision for all outlets, not one region.",
+      "wide": false
+     },
+     {
+      "type": "meter",
+      "title": "Sales by fat content",
+      "claim": "Low-fat items bring in 65% of sales.",
+      "unit": "%",
+      "rows": [
+       [
+        "Low fat",
+        65,
+        1
+       ],
+       [
+        "Regular",
+        35,
+        0
+       ]
+      ],
+      "brk": "Low fat",
+      "cap": "$776.3K low-fat vs $425.4K regular."
+     },
+     {
+      "type": "meter",
+      "title": "Sales by outlet size",
+      "claim": "Medium-size outlets earn the most: 42% of sales.",
+      "unit": "%",
+      "rows": [
+       [
+        "Medium",
+        42,
+        1
+       ],
+       [
+        "Small",
+        37,
+        0
+       ],
+       [
+        "High",
+        21,
+        0
+       ]
+      ],
+      "brk": "Medium",
+      "cap": "Medium $507.9K, small $444.8K, high (large) $249.0K. Bigger outlets do not automatically sell more."
+     },
+     {
+      "type": "zoom",
+      "img": "img/bk-year.jpg",
+      "title": "Sales by outlet establishment year",
+      "claim": "Outlets opened in 2018 sell the most ($204.5K); most other years sit near $130K.",
+      "show": "Total sales grouped by the year each outlet opened, from 2011 to 2022. 2011 is lowest at $78.1K.",
+      "mean": "Outlet age alone doesn't explain sales. The 2018 outlets stand out and are worth studying to repeat what works there.",
+      "wide": true
+     },
+     {
+      "type": "meter",
+      "title": "Data gaps",
+      "claim": "1,463 of 8,522 records (17%) have no item weight.",
+      "unit": "%",
+      "rows": [
+       [
+        "No weight recorded",
+        17.2,
+        1
+       ],
+       [
+        "Weight recorded",
+        82.8,
+        0
+       ]
+      ],
+      "brk": "No weight",
+      "cap": "526 records also show zero shelf visibility."
      }
     ]
    },
    "skills": [
     "Excel"
-   ]
+   ],
+   "key": "65.5% of sales from one outlet type"
   }
  ],
  "ai": [
@@ -799,7 +1387,8 @@
     "LangGraph",
     "RAG",
     "Streamlit"
-   ]
+   ],
+   "key": "23K+ reviews, ~4 sec answers"
   },
   {
    "name": "Data Analysis & Business Recommendation Agent",
@@ -922,7 +1511,8 @@
     "LangGraph",
     "RAG",
     "Streamlit"
-   ]
+   ],
+   "key": "Raw file to PDF report"
   },
   {
    "name": "Quick Stock Market Analysis Agent",
@@ -1035,7 +1625,8 @@
    "skills": [
     "Python",
     "Streamlit"
-   ]
+   ],
+   "key": "13 metrics for NSE companies"
   }
  ],
  "jobs": [
@@ -1046,7 +1637,62 @@
    "pts": [
     "Tracked campaign funnel KPIs across 15+ partners in weekly dashboards, cutting manual reporting time by ~30%.",
     "Reconciled 6 monthly billing cycles, resolving ~5–8% discrepancies; drafted BRDs and UAT feedback."
-   ]
+   ],
+   "more": {
+    "about": "A Singapore-based performance marketing and mobile advertising company. It connects global advertisers with publisher and media partners, and runs its own campaign tracking platform.",
+    "kpis": [
+     [
+      "6 months",
+      "internship"
+     ],
+     [
+      "15+",
+      "partners tracked every week"
+     ],
+     [
+      "~30%",
+      "less manual reporting"
+     ],
+     [
+      "6",
+      "monthly billing cycles reconciled"
+     ]
+    ],
+    "did": [
+     [
+      "Daily campaign analysis",
+      "Tracked impressions, clicks, conversions, revenue, payouts and margins across advertiser and publisher partners, and prepared regular performance reports."
+     ],
+     [
+      "Dashboards for management",
+      "Built and maintained a multi-page dashboard in Excel and Google Sheets. It covered 15+ partners weekly and cut manual reporting time by about 30%."
+     ],
+     [
+      "Low-margin alerts",
+      "Checked how long a campaign's margin had stayed low and whether one publisher or campaign caused it. Flagged campaigns below about 1–2% margin so seniors could change or pause them."
+     ],
+     [
+      "Monthly reconciliation",
+      "Matched advertiser-validated numbers against internal tracking data across 6 billing cycles, resolving about 5–8% discrepancies, and reported gaps to my senior."
+     ],
+     [
+      "Market and advertiser research",
+      "Found new advertisers in gaming, iGaming and e-commerce from Play Store top-grossing and new-launch charts, reached their marketing teams on LinkedIn and email, and passed interested leads to my senior."
+     ],
+     [
+      "Product documentation",
+      "Wrote business requirement documents (BRDs) and user acceptance testing (UAT) feedback for the company's internal tracking platform."
+     ]
+    ],
+    "tools": [
+     "Excel",
+     "Google Sheets",
+     "Campaign tracking platform",
+     "KPI reporting",
+     "Reconciliation",
+     "BRD and UAT"
+    ]
+   }
   },
   {
    "role": "Data Analyst Intern",
@@ -1055,7 +1701,59 @@
    "pts": [
     "Automated a Python + Excel ETL pipeline unifying 1,300+ records for investor due diligence.",
     "Analysed an ₹8.9 Cr+ sales pipeline and flagged ₹2.78 Cr in pending receivables."
-   ]
+   ],
+   "more": {
+    "about": "A steam hardware manufacturer, featured on Shark Tank India season 5.",
+    "kpis": [
+     [
+      "1,300+",
+      "records unified"
+     ],
+     [
+      "₹8.9 Cr+",
+      "sales pipeline analysed"
+     ],
+     [
+      "₹2.78 Cr",
+      "pending receivables flagged"
+     ],
+     [
+      "Weekly",
+      "performance dashboards"
+     ]
+    ],
+    "did": [
+     [
+      "Business data analysis",
+      "Analysed sales, finance, operations and customer data in Python (Pandas, NumPy), using SQL where it was faster."
+     ],
+     [
+      "ETL pipeline",
+      "Automated a Python + Excel pipeline that pulled 1,300+ records from different sources into one clean dataset."
+     ],
+     [
+      "Investor due diligence",
+      "Organised the cleaned and analysed data so it could be reviewed during the company's due diligence."
+     ],
+     [
+      "Sales and receivables",
+      "Analysed an ₹8.9 Cr+ sales pipeline and flagged ₹2.78 Cr in receivables that were still pending."
+     ],
+     [
+      "Weekly reporting",
+      "Built weekly performance dashboards and reports for my senior."
+     ]
+    ],
+    "tools": [
+     "Python",
+     "Pandas",
+     "NumPy",
+     "SQL",
+     "Excel",
+     "ETL",
+     "Dashboards"
+    ]
+   }
   },
   {
    "role": "Business Analyst Intern",
@@ -1064,7 +1762,44 @@
    "pts": [
     "Drove 70% growth in student onboarding across top Delhi universities.",
     "Automated interview matching, scheduling and notifications with Apps Script, cutting coordination effort ~40%."
-   ]
+   ],
+   "more": {
+    "about": "An early-stage company started in 2024. I joined while its student promotion was already under way.",
+    "kpis": [
+     [
+      "70%",
+      "growth in student onboarding"
+     ],
+     [
+      "~40%",
+      "less coordination effort"
+     ],
+     [
+      "4 months",
+      "internship"
+     ]
+    ],
+    "did": [
+     [
+      "Campus growth",
+      "Ran campus events, business case competitions and promotions at top Delhi universities to bring students onto the platform."
+     ],
+     [
+      "Onboarding growth",
+      "These drives helped grow student onboarding by 70%."
+     ],
+     [
+      "Process automation",
+      "Automated interview matching, scheduling and notifications with Google Apps Script, cutting coordination effort by about 40%."
+     ]
+    ],
+    "tools": [
+     "Google Apps Script",
+     "Automation",
+     "Campus marketing",
+     "Event planning"
+    ]
+   }
   }
  ],
  "certs": [
