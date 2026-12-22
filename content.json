@@ -179,7 +179,12 @@
       "https://github.com/Badal214112-gif/FRAUD-UPI-TRANSACTION-ANALYSIS"
      ]
     ]
-   }
+   },
+   "skills": [
+    "SQL",
+    "BigQuery",
+    "Looker Studio"
+   ]
   },
   {
    "name": "Mobile Sales & Business Performance",
@@ -251,55 +256,57 @@
       "title": "Revenue by month (₹ Cr, all years)",
       "rows": [
        [
-        "J",
+        "Jan",
         6.83
        ],
        [
-        "F",
+        "Feb",
         5.88
        ],
        [
-        "M",
+        "Mar",
         6.9
        ],
        [
-        "A",
+        "Apr",
         6.25
        ],
        [
-        "M",
+        "May",
         6.81
        ],
        [
-        "J",
+        "Jun",
         6.18
        ],
        [
-        "J",
+        "Jul",
         6.96
        ],
        [
-        "A",
+        "Aug",
         6.16
        ],
        [
-        "S",
+        "Sep",
         5.69
        ],
        [
-        "O",
+        "Oct",
         6.47
        ],
        [
-        "N",
+        "Nov",
         6.38
        ],
        [
-        "D",
+        "Dec",
         6.42
        ]
       ],
-      "cap": "July peaks; September is the weakest month — an 11–15% seasonal swing."
+      "cap": "July peaks; September is the weakest month — an 11–15% seasonal swing.",
+      "pre": "₹",
+      "unit": " Cr"
      }
     ],
     "steps": [
@@ -349,7 +356,12 @@
       "alt": "Power BI dashboard: month-to-date sales trend"
      }
     ]
-   }
+   },
+   "skills": [
+    "Python",
+    "SQL",
+    "Power BI"
+   ]
   },
   {
    "name": "Hospital ER Analytics (9,216 visits)",
@@ -446,7 +458,9 @@
         4.97
        ]
       ],
-      "cap": "Scores stay between 4.8 and 5.2 at every wait level. Correlation: −0.02."
+      "cap": "Scores stay between 4.8 and 5.2 at every wait level. Correlation: −0.02.",
+      "tipLabel": " min wait",
+      "unit": "/10"
      }
     ],
     "steps": [
@@ -492,7 +506,12 @@
       "alt": "Excel dashboard: patients, wait time, satisfaction, referrals and age groups"
      }
     ]
-   }
+   },
+   "skills": [
+    "Python",
+    "SQL",
+    "Excel"
+   ]
   },
   {
    "name": "Blinkit Sales Analysis Dashboard",
@@ -640,7 +659,10 @@
       "alt": "Excel dashboard: total sales, outlet size, location, type and item categories"
      }
     ]
-   }
+   },
+   "skills": [
+    "Excel"
+   ]
   }
  ],
  "ai": [
@@ -770,7 +792,14 @@
       "https://github.com/Badal214112-gif/PRODUCT-FEEDBACK-INTELLIGENCE-DECISION-COPILOT"
      ]
     ]
-   }
+   },
+   "skills": [
+    "Python",
+    "SQL",
+    "LangGraph",
+    "RAG",
+    "Streamlit"
+   ]
   },
   {
    "name": "Data Analysis & Business Recommendation Agent",
@@ -887,7 +916,13 @@
       "https://github.com/Badal214112-gif/Data-Analysis-and-Business-Insight"
      ]
     ]
-   }
+   },
+   "skills": [
+    "Python",
+    "LangGraph",
+    "RAG",
+    "Streamlit"
+   ]
   },
   {
    "name": "Quick Stock Market Analysis Agent",
@@ -996,7 +1031,11 @@
       "https://github.com/Badal214112-gif/Quick-Stock-Market-Analysis-Agent"
      ]
     ]
-   }
+   },
+   "skills": [
+    "Python",
+    "Streamlit"
+   ]
   }
  ],
  "jobs": [
@@ -1066,5 +1105,16 @@
   "Power BI",
   "BigQuery",
   "Excel"
+ ],
+ "skillOrder": [
+  "SQL",
+  "Python",
+  "Power BI",
+  "Excel",
+  "BigQuery",
+  "Looker Studio",
+  "LangGraph",
+  "RAG",
+  "Streamlit"
  ]
 }
